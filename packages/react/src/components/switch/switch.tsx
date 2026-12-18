@@ -5,6 +5,10 @@ import * as RadixSwitch from '@radix-ui/react-switch'
 import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '../../lib/cn'
 
+// Geometry mirrors switch.css: track 2.5rem, thumb 1.125rem, inset 0.1875rem.
+const SWITCH_THUMB_OFF = '0.1875rem'
+const SWITCH_THUMB_ON = '1.1875rem'
+
 export interface SwitchProps
   extends React.ComponentPropsWithoutRef<typeof RadixSwitch.Root> {}
 
@@ -27,8 +31,7 @@ export const Switch = React.forwardRef<
     onCheckedChange?.(value)
   }
 
-  // Thumb travel: track(2.5rem) - thumb(1rem) - 2×inset(0.1875rem) = 1.125rem
-  const thumbX = isChecked ? '1.125rem' : '0.1875rem'
+  const thumbX = isChecked ? SWITCH_THUMB_ON : SWITCH_THUMB_OFF
 
   return (
     <RadixSwitch.Root
@@ -42,11 +45,12 @@ export const Switch = React.forwardRef<
       <RadixSwitch.Thumb asChild>
         <motion.span
           className="lumina-switch__thumb"
+          initial={false}
           animate={{ x: thumbX }}
           transition={
             shouldReduceMotion
               ? { duration: 0 }
-              : { type: 'spring', stiffness: 550, damping: 32, mass: 0.8 }
+              : { type: 'spring', stiffness: 600, damping: 36, mass: 0.7 }
           }
         />
       </RadixSwitch.Thumb>

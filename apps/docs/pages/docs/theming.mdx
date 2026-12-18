@@ -2,91 +2,134 @@
 title: Theming
 ---
 
+import { Callout } from 'nextra/components'
+
 # Theming
 
-Lumina UI uses CSS custom properties (variables) for all design decisions. Override any token to theme the whole library at once.
+Every visual decision in Lumina UI is a CSS custom property. The defaults implement **Ink & Lumen**: warm paper and ink neutrals for structure, and a single highlighter accent — *lumen* — for state. Override any token to re-theme the whole library at once.
+
+## Light, dark and scoped themes
+
+Light is the default. Dark applies automatically from `prefers-color-scheme`, and you can force either theme on the whole page or on any subtree:
+
+| Selector | Effect |
+|---|---|
+| `:root` | Light tokens (paper) |
+| `@media (prefers-color-scheme: dark)` | Dark tokens on `:root`, unless light is forced |
+| `.lumina-dark` or `[data-theme="dark"]` | Force dark on this element and its children |
+| `.lumina-light` or `[data-theme="light"]` | Force light on this element and its children |
+
+```tsx
+// Follow a user preference for the whole page
+document.documentElement.dataset.theme = 'dark' // or 'light'
+
+// Or render one section in the opposite theme
+<section className="lumina-dark">…</section>
+```
+
+<Callout>
+  Portalled content — dialogs, selects, tooltips — renders at the end of `<body>`. Put the theme
+  attribute on `<html>` so overlays pick it up too.
+</Callout>
 
 ## Token reference
 
+### Colour
+
 ```css
-/* colours */
---lumina-color-background
+/* Surfaces */
+--lumina-color-background        /* the page: paper / carbon */
+--lumina-color-surface           /* cards, fields */
+--lumina-color-surface-raised    /* dialogs, popovers */
+--lumina-color-surface-sunken    /* tracks, wells, tab lists */
+--lumina-color-surface-hover
+
+/* Ink */
 --lumina-color-foreground
---lumina-color-primary
---lumina-color-primary-foreground
---lumina-color-secondary
---lumina-color-secondary-foreground
---lumina-color-muted
---lumina-color-muted-foreground
---lumina-color-accent
---lumina-color-accent-foreground
---lumina-color-destructive
---lumina-color-destructive-foreground
---lumina-color-border
---lumina-color-input
---lumina-color-ring
+--lumina-color-foreground-muted  /* secondary text, 4.5:1 */
+--lumina-color-foreground-subtle /* placeholders */
+
+/* Lines */
+--lumina-color-border            /* decorative hairlines */
+--lumina-color-border-strong     /* control edges, 3:1 */
+--lumina-color-input             /* = border-strong */
+
+/* Actions */
+--lumina-color-primary  --lumina-color-primary-hover  --lumina-color-primary-foreground
+--lumina-color-secondary  --lumina-color-secondary-hover  --lumina-color-secondary-foreground
+
+/* Lumen — the accent */
+--lumina-color-lumen             /* fills: on, checked, selected */
+--lumina-color-lumen-hover
+--lumina-color-lumen-foreground  /* ink drawn on lumen */
+--lumina-color-lumen-soft        /* tints, text selection */
+--lumina-color-lumen-strong      /* lumen as a line on the background, 3:1 */
+
+/* Status — each has -soft (tint) and -text (readable on the tint) */
+--lumina-color-destructive  --lumina-color-destructive-hover  --lumina-color-destructive-foreground
+--lumina-color-success  --lumina-color-warning
+
+/* Focus & overlays */
+--lumina-color-ring              /* focus outline: ink in light, lumen in dark */
+--lumina-color-ring-halo         /* the highlighter halo around focused fields */
 --lumina-color-overlay
-
-/* border radius */
---lumina-radius-sm --lumina-radius-md --lumina-radius-lg --lumina-radius-full
-
-/* typography */
---lumina-font-sans --lumina-font-mono
---lumina-font-size-xs --lumina-font-size-sm --lumina-font-size-base --lumina-font-size-lg
-
-/* spacing (used internally) */
---lumina-space-1 through --lumina-space-8
-
-/* shadows */
---lumina-shadow-sm --lumina-shadow-md --lumina-shadow-xl
-
-/* animation */
---lumina-duration-fast --lumina-duration-normal --lumina-easing-default
 ```
 
-## Dark mode
+### Scale
 
-Add `.lumina-dark` to your `<html>` or root element, or keep the default auto behaviour which reads `prefers-color-scheme`:
-
-```tsx
-// toggle dark mode
-document.documentElement.classList.toggle('lumina-dark')
-
-// force light mode and disable auto-switch
-document.documentElement.setAttribute('data-theme', 'light')
+```css
+--lumina-radius-{xs,sm,md,lg,xl,2xl,full}
+--lumina-font-sans  --lumina-font-mono
+--lumina-font-size-{2xs,xs,sm,base,lg,xl,2xl}
+--lumina-space-{0-5,1,1-5,2,3,4,5,6,8,10,12}
+--lumina-control-height-{sm,md,lg}       /* 2rem / 2.25rem / 2.75rem */
+--lumina-shadow-{xs,sm,md,lg,xl}
+--lumina-focus-width  --lumina-focus-offset
+--lumina-duration-{fast,normal,slow}
+--lumina-easing-{default,out,in,spring}
+--lumina-z-{overlay,popover,tooltip}
 ```
 
 ## Custom theme example
 
+Swap the accent, round the corners and bring your own typeface. The library ships no web fonts — point `--lumina-font-sans` at whatever you load.
+
 ```css
 /* my-theme.css */
 :root {
-  /* Brand blue */
-  --lumina-color-primary:            oklch(0.55 0.22 255);
-  --lumina-color-primary-foreground: oklch(0.98 0 0);
+  /* A mint lumen instead of yellow — keep it light so ink stays readable on it */
+  --lumina-color-lumen:       oklch(0.88 0.13 165);
+  --lumina-color-lumen-hover: oklch(0.84 0.14 165);
+  --lumina-color-lumen-soft:  oklch(0.95 0.05 165);
+  --lumina-color-ring-halo:   oklch(0.88 0.13 165 / 55%);
 
-  /* Softer radius */
-  --lumina-radius-md: 0.75rem;
-  --lumina-radius-lg: 1rem;
+  /* Softer corners */
+  --lumina-radius-md: 0.625rem;
+  --lumina-radius-lg: 0.875rem;
 
-  /* Custom font */
+  /* Your typeface */
   --lumina-font-sans: "Inter", system-ui, sans-serif;
 }
 ```
 
-Import this file after `@lumina-ui/react/styles` (or after the tokens layer when using the CLI):
+Import this file after `@lumina-ui/react/styles` (or after the tokens file when using the CLI):
 
 ```ts
 import '@lumina-ui/react/styles'
 import './my-theme.css'
 ```
 
-## Scoped themes
+<Callout type="warning">
+  Lumen fills always carry ink text and ink edges. If you choose a darker accent, also set
+  `--lumina-color-lumen-foreground` to a light colour so labels on it stay at 4.5:1.
+</Callout>
 
-Apply tokens to a sub-tree:
+## Scoped overrides
+
+Tokens cascade, so any subtree can carry its own values:
 
 ```css
 .admin-section {
-  --lumina-color-primary: oklch(0.55 0.2 30); /* orange for admin */
+  --lumina-color-lumen: oklch(0.82 0.14 50); /* amber state colour for admin tools */
 }
 ```

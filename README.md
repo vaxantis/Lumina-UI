@@ -1,71 +1,51 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=6366f1,8b5cf6&height=200&section=header&text=Lumina%20UI&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Beautiful%20%E2%80%A2%20Accessible%20%E2%80%A2%20Animated&descAlignY=58&descSize=20" width="100%" />
-
-<br/>
-
-<p>
-  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/packages/react/package.json">
-    <img src="https://img.shields.io/badge/version-0.1.0-6366f1?style=for-the-badge&labelColor=0f0f1a" alt="Version" />
-  </a>
-  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-8b5cf6?style=for-the-badge&labelColor=0f0f1a" alt="MIT License" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/TypeScript-5.6-3178c6?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0f0f1a" alt="TypeScript" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react&logoColor=white&labelColor=0f0f1a" alt="React 18" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/Framer_Motion-11-ff4d9e?style=for-the-badge&logo=framer&logoColor=white&labelColor=0f0f1a" alt="Framer Motion" />
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/badge/Radix_UI-primitives-white?style=for-the-badge&labelColor=0f0f1a" alt="Radix UI" />
-  </a>
-</p>
-
-<p>
-  <a href="https://github.com/vaxantis/Lumina-UI">
-    <img src="https://img.shields.io/github/stars/vaxantis/Lumina-UI?style=for-the-badge&logo=github&labelColor=0f0f1a&color=6366f1" alt="Stars" />
-  </a>
-  <a href="https://github.com/vaxantis/Lumina-UI/issues">
-    <img src="https://img.shields.io/github/issues/vaxantis/Lumina-UI?style=for-the-badge&labelColor=0f0f1a&color=8b5cf6" alt="Issues" />
-  </a>
-  <a href="https://github.com/vaxantis/Lumina-UI/pulls">
-    <img src="https://img.shields.io/github/issues-pr/vaxantis/Lumina-UI?style=for-the-badge&labelColor=0f0f1a&color=6366f1" alt="Pull Requests" />
-  </a>
-</p>
-
-<br/>
-
-> **Lumina UI** is a headless, fully accessible React component library with fluid Framer Motion animations,  
-> a dark-mode-first oklch design system, and a CLI to drop components directly into your project.
-
-<br/>
-
-<!--
-  Replace the placeholder below with a real screenshot of your demo page.
-  Run: pnpm dev → navigate to localhost:3000/demo → take a screenshot → save as .github/demo.png
--->
-<img src="https://res.cloudinary.com/dqy9hanef/image/upload/v1781274049/scq3j98qzhqxr02zrkpk.png" alt="Lumina UI Demo" width="900" style="border-radius:12px; border: 1px solid rgba(99,102,241,0.3);" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png" />
+  <img src=".github/assets/hero-light.png" alt="Lumina UI: quiet components, lit with intent. The landing page, showing a live workspace-settings panel built from Lumina components." width="100%" />
+</picture>
 
 <br/><br/>
 
-**[Live Demo](https://github.com/vaxantis/Lumina-UI) · [Documentation](#documentation) · [Report a Bug](https://github.com/vaxantis/Lumina-UI/issues) · [Request a Feature](https://github.com/vaxantis/Lumina-UI/issues)**
+<h1>Lumina UI</h1>
+
+<p><strong>Quiet components, lit with intent.</strong></p>
+
+<p>
+  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/packages/react/package.json"><img src="https://img.shields.io/badge/version-0.1.0-1b1611?style=flat-square&labelColor=1b1611&color=fae141" alt="Version 0.1.0" /></a>
+  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b1611?style=flat-square&labelColor=1b1611&color=fae141" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/TypeScript-5.6-1b1611?style=flat-square&logo=typescript&logoColor=white&labelColor=1b1611&color=f3f1ec" alt="TypeScript 5.6" />
+  <img src="https://img.shields.io/badge/React-18-1b1611?style=flat-square&logo=react&logoColor=white&labelColor=1b1611&color=f3f1ec" alt="React 18" />
+  <img src="https://img.shields.io/badge/Radix_UI-primitives-1b1611?style=flat-square&labelColor=1b1611&color=f3f1ec" alt="Radix UI primitives" />
+  <img src="https://img.shields.io/badge/contrast-WCAG_AA-1b1611?style=flat-square&labelColor=1b1611&color=fae141" alt="Contrast: WCAG AA" />
+</p>
+
+<p>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#components">Components</a> ·
+  <a href="#theming">Theming</a> ·
+  <a href="#documentation">Run the docs</a> ·
+  <a href="https://github.com/vaxantis/Lumina-UI/issues">Report a bug</a>
+</p>
 
 </div>
 
 ---
 
-## Table of Contents
+Lumina UI is an accessible React component library built on Radix UI primitives, with a small amount of Framer Motion where movement explains something. Every visual decision is a CSS custom property, and a CLI copies component source straight into your project.
+
+The design language is called **Ink & Lumen**. Structure is drawn in warm paper and ink neutrals. A single highlighter yellow, the *lumen*, is reserved for state: a checked box, an active switch, the selected tab, the focus halo. If something is lit, it means something. There are no gradients and no glows.
+
+## Table of contents
 
 - [Why Lumina UI?](#why-lumina-ui)
 - [Components](#components)
 - [Installation](#installation)
-- [Quick Start](#quick-start)
+- [Quick start](#quick-start)
 - [CLI](#cli)
 - [Theming](#theming)
+- [Project structure](#project-structure)
+- [Documentation](#documentation)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -73,104 +53,111 @@
 
 ## Why Lumina UI?
 
-Most UI libraries give you components that look the same as every other app. Lumina UI is different — every component is crafted to feel alive:
-
-| | Lumina UI | Others |
-|---|---|---|
-| **Animations** | Fluid spring physics via Framer Motion | CSS only or none |
-| **Accessibility** | WAI-ARIA compliant via Radix UI primitives | Varies |
-| **Design tokens** | oklch() color space — perceptually uniform across themes | sRGB hex values |
-| **Dark mode** | First-class, zero-flash | Optional add-on |
-| **Headless** | Full CSS token control — no specificity battles | Opinionated styles baked in |
-| **CLI** | `lumina-ui add button` drops the source into your project | Copy-paste or full install |
-| **Bundle** | ESM + CJS + `.d.ts` — tree-shakeable | Often CJS-only |
+| | |
+|---|---|
+| **One accent, used for meaning** | The lumen marks state, never decoration. Interfaces stay calm, and what is on reads at a glance. |
+| **Contrast you don't have to check** | Body text meets 4.5:1 and control edges meet 3:1 against their surface, in light and dark. The token values were validated, not eyeballed. |
+| **Accessible by construction** | WAI-ARIA behaviour from Radix UI. Every control has a visible `:focus-visible` state, plus `forced-colors` and `prefers-reduced-motion` handling. |
+| **Motion with a job** | A spring on the switch thumb, a sliding tab indicator, a short rise on dialogs. All of it turns off under reduced motion. |
+| **Theme-able to the bone** | Colours in `oklch()`, plus radius, type, spacing, control heights, durations and easings, all as `--lumina-*` tokens. |
+| **Light, dark, or automatic** | Follows the OS by default. Force a theme on any subtree with a class or `data-theme`, with no flash on load. |
+| **Own the code** | `npx lumina-ui add button` writes the component source into your repo. |
+| **Modern packaging** | ESM + CJS + `.d.ts`, tree-shakeable, one stylesheet. |
 
 ---
 
 ## Components
 
-15 production-ready components across 3 categories:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/components-dark.png" />
+  <img src=".github/assets/components-light.png" alt="The component catalogue: Button variants and sizes, and Input fields including an invalid state." width="100%" />
+</picture>
 
-### Form & Input
-| Component | Description |
-|---|---|
-| `Button` | 5 variants (default, secondary, outline, ghost, destructive), 3 sizes, spring tap animation |
-| `Input` | Text input with focus glow ring, error state |
-| `Textarea` | Resizable multiline input |
-| `Label` | Accessible form label, pairs with any input |
-| `Checkbox` | Animated checkmark via Framer Motion |
-| `Switch` | Spring-physics toggle, smooth thumb travel |
-| `Select` | Full dropdown with groups, labels, animated open/close |
+### Form & input
 
-### Layout & Display
-| Component | Description |
+| Component | Notes |
 |---|---|
-| `Card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` |
-| `Badge` | 6 variants: default, secondary, destructive, outline, success, warning |
-| `Avatar` | Image + fallback, 5 sizes (xs → xl) |
-| `Separator` | Horizontal or vertical rule |
-| `Progress` | Animated fill bar, 4 variants |
+| `Button` | Seven variants: `default` (ink), `accent` (lumen), `secondary`, `outline`, `ghost`, `destructive` and `link`. Three sizes, a `loading` state, `asChild`, and a short press animation. |
+| `Input` | The focus state is an ink edge plus a highlighter halo. `aria-invalid` turns the edge and halo red. Three sizes. |
+| `Textarea` | Same field styling, resizable vertically. |
+| `Label` | Pairs with any control and dims when its checkbox or switch is disabled. |
+| `Checkbox` | Lumen fill when checked, an indeterminate state, an animated check, and an enlarged hit area. |
+| `Switch` | Lights the track when on. The thumb travels on a spring. |
+| `Select` | Matches the input trigger. The popover sits on a raised surface with groups, labels and a check on the selected item. |
 
-### Overlay & Navigation
-| Component | Description |
+### Layout & display
+
+| Component | Notes |
 |---|---|
-| `Dialog` | Accessible modal with backdrop blur, spring scale-in animation |
-| `Tooltip` | Hover/focus tooltip, configurable delay |
-| `Accordion` | Animated expand/collapse, single or multiple |
-| `Tabs` | Segmented control, animated content transitions |
+| `Card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`. A hairline and a whisper of shadow. |
+| `Badge` | Seven variants: `default`, `secondary`, `outline`, `lumen`, `success`, `warning` and `destructive`, with an optional status dot. |
+| `Avatar` | Image with an initials fallback, five sizes (`xs`–`xl`). |
+| `Separator` | Horizontal or vertical hairline. |
+| `Progress` | Five variants: `default`, `lumen`, `success`, `warning` and `destructive`. Omit `value` for an indeterminate sweep. |
+
+### Overlay & navigation
+
+| Component | Notes |
+|---|---|
+| `Dialog` | Modal with a softened backdrop and a short rise on open. Animates out on close. |
+| `Tooltip` | Inverted ink chip with an optional `kbd` hint and a configurable delay. |
+| `Accordion` | Single or multiple. The plus icon becomes a minus when open. |
+| `Tabs` | `segmented` (default) or `underline`. The indicator slides between triggers. |
 
 ---
 
 ## Installation
 
-### Prerequisites
-
-- Node ≥ 18
-- pnpm ≥ 9 (or npm/yarn)
-
-### Package install
+Requires Node ≥ 18.
 
 ```bash
-# pnpm
 pnpm add @lumina-ui/react framer-motion
+```
 
-# npm
+```bash
 npm install @lumina-ui/react framer-motion
+```
 
-# yarn
+```bash
 yarn add @lumina-ui/react framer-motion
 ```
 
-> `framer-motion` is a peer dependency — you need it installed alongside the package.
+> `framer-motion` is a peer dependency, so install it alongside the package.
 
 ---
 
-## Quick Start
+## Quick start
 
 ### 1. Import the styles
 
-Add this once in your app entry point (e.g. `_app.tsx`, `layout.tsx`, or `main.tsx`):
+Import the stylesheet once in your app's entry point (`_app.tsx`, `layout.tsx` or `main.tsx`):
 
 ```ts
 import '@lumina-ui/react/styles'
 ```
 
-### 2. Wrap with theme class
+### 2. Pick a theme, or don't
 
-Lumina UI uses the `.lumina-dark` class for dark mode. Add it to your root element:
+With nothing set, Lumina UI follows the operating system's light or dark preference. To force a theme, set `data-theme` or a class on `<html>` or on any subtree:
 
 ```tsx
 // app/layout.tsx (Next.js)
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="lumina-dark">{children}</body>
+    <html lang="en" data-theme="dark">
+      <body>{children}</body>
     </html>
   )
 }
 ```
 
-> Omit `.lumina-dark` for light mode. The library also respects `@media (prefers-color-scheme: dark)` automatically.
+| To get | Use |
+|---|---|
+| Automatic (OS preference) | nothing |
+| Always dark | `data-theme="dark"` or `class="lumina-dark"` |
+| Always light | `data-theme="light"` or `class="lumina-light"` |
+
+Themes scope to the element they're set on, so a dark panel can sit inside a light page.
 
 ### 3. Use a component
 
@@ -179,12 +166,15 @@ import { Button } from '@lumina-ui/react'
 
 export default function Page() {
   return (
-    <Button onClick={() => alert('Hello Lumina!')}>
-      Click me
-    </Button>
+    <>
+      <Button variant="accent">Save changes</Button>
+      <Button variant="outline">Cancel</Button>
+    </>
   )
 }
 ```
+
+Use the `accent` variant once per view, for the action that matters most. The default ink button carries everything else.
 
 ### More examples
 
@@ -193,25 +183,29 @@ export default function Page() {
 
 ```tsx
 import {
-  Button, Dialog, DialogTrigger, DialogContent,
-  DialogTitle, DialogDescription, DialogClose
+  Button, Dialog, DialogTrigger, DialogContent, DialogHeader,
+  DialogTitle, DialogDescription, DialogFooter, DialogClose,
 } from '@lumina-ui/react'
 
 export function DeleteDialog() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="destructive">Delete account</Button>
+        <Button variant="destructive">Delete project</Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle>Are you sure?</DialogTitle>
-        <DialogDescription>
-          This action cannot be undone. Your account will be permanently deleted.
-        </DialogDescription>
-        <DialogClose asChild>
-          <Button variant="outline">Cancel</Button>
-        </DialogClose>
-        <Button variant="destructive">Yes, delete</Button>
+        <DialogHeader>
+          <DialogTitle>Delete this project?</DialogTitle>
+          <DialogDescription>
+            This removes every file and member. It can't be undone.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <Button variant="destructive">Delete</Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   )
@@ -228,7 +222,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@lumina-ui/react'
 
 export function SettingsTabs() {
   return (
-    <Tabs defaultValue="account">
+    <Tabs defaultValue="account" variant="segmented"> {/* or "underline" */}
       <TabsList>
         <TabsTrigger value="account">Account</TabsTrigger>
         <TabsTrigger value="security">Security</TabsTrigger>
@@ -251,7 +245,7 @@ export function SettingsTabs() {
 import {
   Select, SelectTrigger, SelectValue,
   SelectContent, SelectGroup, SelectLabel,
-  SelectItem, SelectSeparator
+  SelectItem, SelectSeparator,
 } from '@lumina-ui/react'
 
 export function FrameworkPicker() {
@@ -281,21 +275,21 @@ export function FrameworkPicker() {
 </details>
 
 <details>
-<summary><strong>Form with Label + Checkbox + Switch</strong></summary>
+<summary><strong>Form with Label, Checkbox and Switch</strong></summary>
 
 ```tsx
 import { Label, Checkbox, Switch } from '@lumina-ui/react'
 
 export function NotificationForm() {
   return (
-    <form style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <form style={{ display: 'grid', gap: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
         <Checkbox id="terms" />
         <Label htmlFor="terms">I agree to the terms of service</Label>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Label htmlFor="emails">Marketing emails</Label>
+        <Label htmlFor="emails">Product updates</Label>
         <Switch id="emails" defaultChecked />
       </div>
     </form>
@@ -305,11 +299,24 @@ export function NotificationForm() {
 
 </details>
 
+<details>
+<summary><strong>Progress</strong></summary>
+
+```tsx
+import { Progress } from '@lumina-ui/react'
+
+<Progress value={64} />                 {/* ink fill */}
+<Progress value={64} variant="lumen" /> {/* highlighter fill */}
+<Progress />                            {/* no value: indeterminate sweep */}
+```
+
+</details>
+
 ---
 
 ## CLI
 
-The `lumina-ui` CLI lets you copy individual component source files directly into your project — no black box, full ownership.
+The `lumina-ui` CLI copies component source into your project, so there's no black box and you own the code.
 
 ### Initialize
 
@@ -317,99 +324,90 @@ The `lumina-ui` CLI lets you copy individual component source files directly int
 npx lumina-ui init
 ```
 
-This creates a `components/ui/` directory and adds the base stylesheet import to your project.
+This writes `lumina-tokens.css` (the same tokens the package ships) into your styles folder. Import it once and override what you like.
 
 ### Add a component
 
 ```bash
 npx lumina-ui add button
-npx lumina-ui add dialog
-npx lumina-ui add accordion
 ```
 
-List all available components:
+Pass several names to add them at once, or list what's available:
 
 ```bash
-npx lumina-ui add
+npx lumina-ui list
 ```
 
-Available: `accordion`, `button`, `checkbox`, `dialog`, `input`, `label`, `switch`, `tooltip`
+Available: `accordion`, `button`, `checkbox`, `dialog`, `input`, `label`, `switch`, `tooltip`.
 
 ---
 
 ## Theming
 
-Lumina UI uses CSS custom properties for every visual decision. Override any token in your own CSS:
+Every colour, size and timing is a `--lumina-*` custom property. Override them on `:root` for the whole app, or on any element to theme a subtree.
 
 ```css
 :root {
-  /* Colors (oklch — perceptually uniform) */
-  --lumina-color-primary:            oklch(0.52 0.24 265);   /* indigo */
-  --lumina-color-background:         oklch(0.99 0.005 265);
-  --lumina-color-surface:            oklch(0.96 0.01 265);
-  --lumina-color-border:             oklch(0.88 0.015 265);
-  --lumina-color-foreground:         oklch(0.14 0.02 265);
+  /* Surfaces & text */
+  --lumina-color-background:       oklch(0.982 0.005 85);   /* paper */
+  --lumina-color-surface:          oklch(0.997 0.002 85);
+  --lumina-color-foreground:       oklch(0.205 0.012 65);   /* ink */
+  --lumina-color-foreground-muted: oklch(0.475 0.012 70);
+  --lumina-color-border:           oklch(0.905 0.007 80);   /* hairlines */
+  --lumina-color-border-strong:    oklch(0.64 0.010 75);    /* control edges, 3:1 */
 
-  /* Typography */
-  --lumina-font-sans:                'Inter', ui-sans-serif, system-ui, sans-serif;
-  --lumina-font-size-sm:             0.875rem;
-  --lumina-font-size-base:           1rem;
+  /* The one accent */
+  --lumina-color-lumen:            oklch(0.905 0.17 100);   /* highlighter */
+  --lumina-color-lumen-foreground: oklch(0.205 0.012 65);
 
-  /* Spacing */
-  --lumina-space-1:                  0.25rem;
-  --lumina-space-2:                  0.5rem;
-  --lumina-space-3:                  0.75rem;
-  --lumina-space-4:                  1rem;
+  /* Focus */
+  --lumina-color-ring:             var(--lumina-color-foreground);
 
-  /* Radius */
-  --lumina-radius-sm:                0.25rem;
-  --lumina-radius-md:                0.5rem;
-  --lumina-radius-lg:                0.75rem;
-
-  /* Animation */
-  --lumina-duration-fast:            120ms;
-  --lumina-duration-normal:          200ms;
-  --lumina-easing-spring:            cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Shape, type, motion */
+  --lumina-radius-md:              0.375rem;
+  --lumina-control-height-md:      2.25rem;
+  --lumina-font-sans:              ui-sans-serif, system-ui, sans-serif;
+  --lumina-duration-normal:        200ms;
+  --lumina-easing-default:         cubic-bezier(0.2, 0, 0, 1);
 }
 ```
 
-### Dark mode
+To swap the highlighter for another hue, change the lumen family together. Keep it light so ink text stays readable on it.
 
 ```css
-/* Method 1: class-based (recommended for SSR) */
-.lumina-dark {
-  --lumina-color-primary: oklch(0.63 0.22 265);
-  --lumina-color-background: oklch(0.076 0.02 265);
-  /* ... */
-}
-
-/* Method 2: auto from OS preference */
-@media (prefers-color-scheme: dark) {
-  :root { /* same overrides */ }
+:root {
+  --lumina-color-lumen:       oklch(0.88 0.13 165);  /* mint */
+  --lumina-color-lumen-hover: oklch(0.84 0.14 165);
+  --lumina-color-lumen-soft:  oklch(0.95 0.05 165);
+  --lumina-color-ring-halo:   oklch(0.88 0.13 165 / 55%);
 }
 ```
+
+The [theming guide](apps/docs/pages/docs/theming.mdx) has the full token reference, including the dark palette, status colours, shadows and z-index layers.
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
 Lumina-UI/
 ├── apps/
-│   └── docs/              # Nextra documentation site + /demo page
-│       └── pages/
-│           ├── demo.tsx   # Interactive component showcase
-│           └── docs/      # MDX documentation pages
+│   └── docs/                    # Next.js + Nextra site
+│       ├── pages/
+│       │   ├── index.tsx        # Landing page and live component catalogue (/)
+│       │   └── docs/            # MDX documentation (/docs)
+│       ├── components/landing/  # Hero panel, specimens, token swatches
+│       └── styles/              # Landing CSS module and Nextra theme overrides
 ├── packages/
-│   ├── react/             # @lumina-ui/react — the component library
+│   ├── react/                   # @lumina-ui/react, the component library
 │   │   ├── src/
-│   │   │   ├── components/   # One folder per component
-│   │   │   ├── styles/       # Per-component CSS + design tokens
-│   │   │   └── index.ts      # Public API surface
-│   │   └── tsup.config.ts    # Bundles ESM + CJS + styles.css + .d.ts
-│   └── cli/               # lumina-ui CLI (npx lumina-ui add)
+│   │   │   ├── components/      # One folder per component, with tests
+│   │   │   ├── styles/          # tokens.css, base.css and one stylesheet per component
+│   │   │   └── index.ts         # Public API
+│   │   └── tsup.config.ts       # ESM + CJS + styles.css + .d.ts
+│   └── cli/                     # lumina-ui CLI (init, add)
 │       ├── src/
-│       └── templates/        # Component source templates
+│       └── templates/           # Component source templates
 ├── turbo.json
 └── pnpm-workspace.yaml
 ```
@@ -418,106 +416,98 @@ Lumina-UI/
 
 ## Documentation
 
-Full docs are included in `apps/docs`. To run locally:
+The docs site lives in `apps/docs`. To run it locally:
 
 ```bash
 git clone https://github.com/vaxantis/Lumina-UI.git
-cd Lumina-UI
-pnpm install
-pnpm dev
+```
+
+```bash
+cd Lumina-UI && pnpm install && pnpm dev
 ```
 
 Then open:
-- `http://localhost:3000` — documentation
-- `http://localhost:3000/demo` — interactive component showcase
+
+- `http://localhost:3000`: the landing page, with a live catalogue of every component and the token palette
+- `http://localhost:3000/docs`: the documentation
 
 ---
 
 ## Contributing
 
-Contributions are welcome! Here's how to get started:
+Contributions are welcome.
 
 ### 1. Fork & clone
 
 ```bash
 git clone https://github.com/your-username/Lumina-UI.git
-cd Lumina-UI
-pnpm install
 ```
 
-### 2. Run the dev environment
+```bash
+cd Lumina-UI && pnpm install
+```
+
+### 2. Develop
 
 ```bash
-pnpm dev          # starts docs + watches package builds in parallel
-pnpm test         # runs all 45 tests across all packages
-pnpm build        # full monorepo build via Turborepo
+pnpm dev     # docs site plus package builds in watch mode
+```
+
+```bash
+pnpm test    # 55 tests across the component library
+```
+
+```bash
+pnpm build   # full monorepo build via Turborepo
 ```
 
 ### 3. Add a component
 
-Each component lives in `packages/react/src/components/<name>/` and follows this structure:
+Each component lives in `packages/react/src/components/<name>/`:
 
 ```
 components/
 └── button/
-    ├── button.tsx       # Component implementation
-    ├── button.test.tsx  # Vitest + @testing-library tests
+    ├── button.tsx       # Implementation
+    ├── button.test.tsx  # Vitest + Testing Library
     └── index.ts         # Re-exports
 ```
 
-And a matching CSS file in `packages/react/src/styles/<name>.css`.
+Its stylesheet goes in `packages/react/src/styles/<name>.css`. Use tokens rather than raw values, keep the lumen for state, and include `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
 
-### 4. Submit a PR
+### 4. Open a pull request
 
 - One component or fix per PR
-- All tests must pass (`pnpm test`)
-- TypeScript must be clean (`pnpm lint`)
-- Follow the existing CSS token convention
+- Tests pass (`pnpm test`)
+- TypeScript is clean (`pnpm lint`)
+- New colours meet 4.5:1 for text and 3:1 for control edges, in both themes
 
 ### Reporting bugs
 
-Please open an issue with:
-- A minimal reproduction
-- Expected vs actual behavior
-- Browser + OS + React version
+Open an issue with a minimal reproduction, the expected and actual behaviour, and your browser, OS and React version.
 
 ---
 
-## Tech Stack
+## Tech stack
 
 | Tool | Purpose |
 |---|---|
 | [Radix UI](https://www.radix-ui.com/) | WAI-ARIA accessible primitives |
-| [Framer Motion](https://www.framer.com/motion/) | Spring physics animations |
-| [tsup](https://tsup.egoist.dev/) | ESM + CJS + CSS bundler |
+| [Framer Motion](https://www.framer.com/motion/) | Springs and layout animation |
+| [tsup](https://tsup.egoist.dev/) | ESM + CJS + CSS bundling |
 | [Turborepo](https://turbo.build/) | Monorepo build orchestration |
-| [pnpm](https://pnpm.io/) | Fast, efficient package manager |
-| [Vitest](https://vitest.dev/) | Unit + component tests |
+| [pnpm](https://pnpm.io/) | Package management |
+| [Vitest](https://vitest.dev/) | Unit and component tests |
 | [Nextra](https://nextra.site/) | Documentation site |
-| [TypeScript](https://www.typescriptlang.org/) | Type safety, strict mode |
+| [TypeScript](https://www.typescriptlang.org/) | Strict type safety |
 
 ---
 
 ## License
 
-MIT © [vaxantis](https://github.com/vaxantis)
-
-See [LICENSE](LICENSE) for the full text.
-
----
+MIT © [vaxantis](https://github.com/vaxantis). See [LICENSE](LICENSE) for the full text.
 
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=6366f1,8b5cf6&height=100&section=footer" width="100%" />
-
-<p>
-  <sub>Built with care · Powered by Devnest LLC</sub>
-</p>
-
-<p>
-  <a href="https://github.com/vaxantis/Lumina-UI">
-    <img src="https://img.shields.io/github/stars/vaxantis/Lumina-UI?style=social" alt="GitHub stars" />
-  </a>
-</p>
-
+<br/>
+<sub>Built with care · Powered by Devnest LLC</sub>
 </div>

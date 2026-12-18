@@ -2,72 +2,141 @@
   display: flex;
   flex-direction: column;
   gap: var(--lumina-space-4);
+  font-family: var(--lumina-font-sans);
+}
+
+.lumina-tabs[data-orientation="vertical"] {
+  flex-direction: row;
 }
 
 .lumina-tabs__list {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--lumina-space-1);
-  padding: 0.25rem;
-  background-color: var(--lumina-color-surface);
-  border: 1px solid var(--lumina-color-border);
-  border-radius: var(--lumina-radius-lg);
   width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .lumina-tabs__trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--lumina-space-2);
-  padding: 0.4rem var(--lumina-space-4);
-  font-family: var(--lumina-font-sans);
+  gap: var(--lumina-space-1-5);
+  font-family: inherit;
   font-size: var(--lumina-font-size-sm);
   font-weight: var(--lumina-font-weight-medium);
+  letter-spacing: var(--lumina-tracking-tight);
+  line-height: 1;
+  white-space: nowrap;
   color: var(--lumina-color-foreground-muted);
   background: transparent;
   border: none;
-  border-radius: var(--lumina-radius-md);
   cursor: pointer;
-  white-space: nowrap;
-  transition:
-    color var(--lumina-duration-fast) var(--lumina-easing-default),
-    background-color var(--lumina-duration-fast) var(--lumina-easing-default),
-    box-shadow var(--lumina-duration-normal) var(--lumina-easing-default);
+  transition: color var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
-.lumina-tabs__trigger:hover:not([data-state="active"]) {
+.lumina-tabs__trigger:hover {
   color: var(--lumina-color-foreground);
-  background-color: var(--lumina-color-surface-raised);
 }
 
 .lumina-tabs__trigger[data-state="active"] {
-  background: var(--lumina-gradient-primary);
-  color: var(--lumina-color-primary-foreground);
-  box-shadow: 0 1px 0 oklch(1 0 0 / 15%) inset, 0 2px 8px var(--lumina-color-primary-glow);
+  color: var(--lumina-color-foreground);
 }
 
 .lumina-tabs__trigger:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--lumina-color-ring);
+  outline: var(--lumina-focus-width) solid var(--lumina-color-ring);
+  outline-offset: 0;
+  z-index: 2;
 }
 
 .lumina-tabs__trigger:disabled {
-  pointer-events: none;
+  cursor: not-allowed;
   opacity: 0.45;
 }
 
+/* Label sits above the sliding indicator */
+.lumina-tabs__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.lumina-tabs__indicator {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Segmented (default) ─────────────────────────── */
+.lumina-tabs__list--segmented {
+  gap: var(--lumina-space-0-5);
+  padding: 0.1875rem;
+  border: 1px solid var(--lumina-color-border);
+  border-radius: var(--lumina-radius-lg);
+  background-color: var(--lumina-color-surface-sunken);
+}
+
+.lumina-tabs__list--segmented .lumina-tabs__trigger {
+  height: calc(var(--lumina-control-height-md) - 0.5rem);
+  padding: 0 var(--lumina-space-3);
+  border-radius: var(--lumina-radius-md);
+}
+
+.lumina-tabs__list--segmented .lumina-tabs__indicator {
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--lumina-color-surface-raised);
+  box-shadow:
+    0 0 0 1px var(--lumina-color-border),
+    var(--lumina-shadow-sm);
+}
+
+/* ── Underline ───────────────────────────────────── */
+.lumina-tabs__list--underline {
+  gap: var(--lumina-space-5);
+  width: 100%;
+  box-shadow: inset 0 -1px 0 var(--lumina-color-border);
+}
+
+.lumina-tabs__list--underline .lumina-tabs__trigger {
+  height: var(--lumina-control-height-lg);
+  padding: 0;
+  border-radius: var(--lumina-radius-sm);
+}
+
+.lumina-tabs__list--underline .lumina-tabs__indicator {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--lumina-color-ring);
+}
+
+/* ── Panels ──────────────────────────────────────── */
 .lumina-tabs__content {
   outline: none;
 }
 
 .lumina-tabs__content:focus-visible {
-  box-shadow: 0 0 0 2px var(--lumina-color-ring);
+  outline: var(--lumina-focus-width) solid var(--lumina-color-ring);
+  outline-offset: var(--lumina-focus-offset);
   border-radius: var(--lumina-radius-md);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lumina-tabs__trigger {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lumina-tabs__indicator {
+    border: 2px solid Highlight;
   }
 }

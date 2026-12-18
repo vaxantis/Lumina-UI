@@ -73,7 +73,7 @@ export { Progress } from './components/progress'
 export type { ProgressProps, ProgressVariant } from './components/progress'
 
 export { Tabs, TabsList, TabsTrigger, TabsContent } from './components/tabs'
-export type { TabsProps, TabsListProps, TabsTriggerProps, TabsContentProps } from './components/tabs'
+export type { TabsProps, TabsVariant, TabsListProps, TabsTriggerProps, TabsContentProps } from './components/tabs'
 
 export {
   Select,

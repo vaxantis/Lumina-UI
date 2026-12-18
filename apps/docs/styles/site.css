@@ -1,0 +1,244 @@
+/* ─────────────────────────────────────────────────────────────
+   Site-wide styles: fonts, selection, and Nextra's docs chrome
+   re-drawn with Lumina tokens (ink + lumen, no blue).
+   ───────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+html,
+html body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* A real highlighter */
+::selection {
+  background-color: var(--lumina-color-lumen);
+  color: var(--lumina-color-lumen-foreground);
+}
+
+html body,
+html[class~='dark'] body {
+  background-color: var(--lumina-color-background);
+  color: var(--lumina-color-foreground);
+}
+
+code,
+kbd,
+samp,
+pre,
+.nx-font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace !important;
+}
+
+/* ── Nextra: navbar ──────────────────────────────────── */
+.nextra-nav-container-blur,
+html[class~='dark'] .nextra-nav-container-blur {
+  background-color: color-mix(in oklch, var(--lumina-color-background) 86%, transparent) !important;
+}
+
+.nextra-nav-container nav {
+  font-size: 0.875rem;
+}
+
+.nextra-nav-container-blur {
+  box-shadow: inset 0 -1px 0 var(--lumina-color-border) !important;
+}
+
+/* ── Nextra: the primary hue, replaced ───────────────── */
+html .nx-text-primary-600,
+html[class~='dark'] .nx-text-primary-600,
+html .hover\:nx-text-primary-600:hover {
+  color: var(--lumina-color-foreground) !important;
+}
+
+html .nx-text-primary-800,
+html[class~='dark'] .dark\:nx-text-primary-600 {
+  color: var(--lumina-color-foreground) !important;
+}
+
+html .nx-bg-primary-100 {
+  background-color: var(--lumina-color-surface-hover) !important;
+}
+
+html .nx-bg-primary-50 {
+  background-color: var(--lumina-color-lumen-soft) !important;
+}
+
+html .nx-bg-primary-500\/10 {
+  background-color: var(--lumina-color-surface-hover) !important;
+}
+
+/* Used by code blocks */
+html .nx-bg-primary-700\/5,
+html[class~='dark'] .dark\:nx-bg-primary-300\/10 {
+  background-color: var(--lumina-color-surface) !important;
+}
+
+html[class~='dark'] .dark\:nx-bg-primary-100\/10,
+html[class~='dark'] .dark\:nx-bg-primary-400\/10,
+html[class~='dark'] .dark\:nx-bg-primary-500\/10 {
+  background-color: var(--lumina-color-surface-hover) !important;
+}
+
+html[class~='dark'] .dark\:nx-border-primary-100\/10 {
+  border-color: var(--lumina-color-border) !important;
+}
+
+/* Nextra paints sticky strips (sidebar footer, TOC footer) in pure white / #111 */
+html .nx-bg-white,
+html[class~='dark'] .dark\:nx-bg-dark {
+  background-color: var(--lumina-color-background) !important;
+}
+
+html .nx-shadow-\[0_-12px_16px_white\],
+html .nx-shadow-\[0_-12px_16px_\#fff\],
+html[class~='dark'] .dark\:nx-shadow-\[0_-12px_16px_\#111\] {
+  box-shadow: 0 -12px 16px var(--lumina-color-background) !important;
+}
+
+/* Headings: ink, not slate */
+html .nx-text-slate-900,
+html[class~='dark'] .dark\:nx-text-slate-100 {
+  color: var(--lumina-color-foreground) !important;
+}
+
+html .nx-border-primary-500 {
+  border-color: var(--lumina-color-lumen-strong) !important;
+}
+
+/* Active sidebar entry: ink text, a lit edge */
+.nextra-sidebar-container li.active > a {
+  position: relative;
+  font-weight: 600;
+  color: var(--lumina-color-foreground) !important;
+  background-color: var(--lumina-color-surface-hover) !important;
+}
+
+.nextra-sidebar-container li.active > a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px;
+  border-radius: 3px;
+  background-color: var(--lumina-color-lumen);
+}
+
+.nextra-sidebar-container li > a:not(.active) {
+  color: var(--lumina-color-foreground-muted);
+}
+
+/* ── Nextra: content ─────────────────────────────────── */
+.nextra-content h1,
+article h1 {
+  font-family: var(--font-serif), ui-serif, Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 3rem !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.nextra-content h2,
+article h2 {
+  letter-spacing: -0.02em;
+  border-color: var(--lumina-color-border) !important;
+}
+
+.nextra-content p,
+.nextra-content li {
+  color: color-mix(in oklch, var(--lumina-color-foreground) 88%, var(--lumina-color-background));
+}
+
+/* Links in prose: ink with a highlighter underline that fills on hover */
+article a.nx-text-primary-600,
+.nextra-content a.nx-text-primary-600 {
+  color: var(--lumina-color-foreground) !important;
+  text-decoration: none !important;
+  background-image: linear-gradient(var(--lumina-color-lumen), var(--lumina-color-lumen));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.28em;
+  transition: background-size 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+article a.nx-text-primary-600:hover,
+.nextra-content a.nx-text-primary-600:hover {
+  background-size: 100% 100%;
+  color: var(--lumina-color-lumen-foreground) !important;
+}
+
+/* Inline code */
+.nextra-content :not(pre) > code,
+article :not(pre) > code {
+  border: 1px solid var(--lumina-color-border) !important;
+  background-color: var(--lumina-color-surface-sunken) !important;
+  color: var(--lumina-color-foreground) !important;
+  border-radius: var(--lumina-radius-sm) !important;
+  font-size: 0.85em !important;
+}
+
+/* Code blocks */
+.nextra-code-block pre,
+article pre {
+  border: 1px solid var(--lumina-color-border);
+  border-radius: var(--lumina-radius-xl) !important;
+  background-color: var(--lumina-color-surface) !important;
+}
+
+/* Callouts */
+.nextra-callout {
+  border-radius: var(--lumina-radius-lg) !important;
+  border-color: var(--lumina-color-border) !important;
+  background-color: var(--lumina-color-lumen-soft) !important;
+  color: var(--lumina-color-foreground) !important;
+}
+
+/* Table of contents */
+.nextra-toc a {
+  color: var(--lumina-color-foreground-muted);
+}
+
+.nextra-toc a.nx-font-semibold,
+.nextra-toc a[aria-current='true'] {
+  color: var(--lumina-color-foreground) !important;
+}
+
+/* Search */
+.nextra-search input {
+  background-color: var(--lumina-color-surface-sunken) !important;
+  border: 1px solid var(--lumina-color-border);
+}
+
+.nextra-search input:focus {
+  outline: none;
+  border-color: var(--lumina-color-ring);
+  box-shadow: 0 0 0 3px var(--lumina-color-ring-halo) !important;
+}
+
+/* Footer */
+footer.nx-bg-gray-100,
+html[class~='dark'] footer {
+  background-color: var(--lumina-color-surface-sunken) !important;
+}
+
+/* Visible focus everywhere in the docs chrome */
+.nextra-nav-container a:focus-visible,
+.nextra-sidebar-container a:focus-visible,
+.nextra-toc a:focus-visible,
+article a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--lumina-color-ring);
+  outline-offset: 2px;
+  box-shadow: none !important;
+}

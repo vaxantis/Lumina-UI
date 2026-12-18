@@ -1,28 +1,34 @@
+/* Inverted: ink label on paper, paper label on carbon */
 .lumina-tooltip {
-  z-index: 50;
-  max-width: 16rem;
+  z-index: var(--lumina-z-tooltip);
+  max-width: 18rem;
+  padding: var(--lumina-space-1-5) var(--lumina-space-2);
   border-radius: var(--lumina-radius-md);
-  background-color: var(--lumina-color-surface-raised);
-  color: var(--lumina-color-foreground);
-  border: 1px solid var(--lumina-color-border);
-  padding: var(--lumina-space-2) var(--lumina-space-3);
+  background-color: var(--lumina-color-foreground);
+  color: var(--lumina-color-background);
   font-family: var(--lumina-font-sans);
   font-size: var(--lumina-font-size-xs);
   font-weight: var(--lumina-font-weight-medium);
-  line-height: var(--lumina-line-height-normal);
-  letter-spacing: 0.01em;
-  box-shadow:
-    var(--lumina-shadow-lg),
-    0 0 0 1px var(--lumina-color-border),
-    0 0 20px var(--lumina-color-primary-glow);
-  /* Subtle top highlight */
-  background-image: linear-gradient(
-    to bottom,
-    oklch(1 0 0 / 5%) 0%,
-    transparent 50%
-  );
+  line-height: var(--lumina-line-height-snug);
+  box-shadow: var(--lumina-shadow-md);
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+.lumina-tooltip kbd {
+  margin-left: var(--lumina-space-1-5);
+  padding: 0 0.3em;
+  border-radius: var(--lumina-radius-xs);
+  background-color: color-mix(in oklch, var(--lumina-color-background) 18%, transparent);
+  font-family: var(--lumina-font-mono);
+  font-size: 0.9em;
 }
 
 .lumina-tooltip__arrow {
-  fill: var(--lumina-color-surface-raised);
+  fill: var(--lumina-color-foreground);
+}
+
+@media (forced-colors: active) {
+  .lumina-tooltip {
+    border: 1px solid CanvasText;
+  }
 }

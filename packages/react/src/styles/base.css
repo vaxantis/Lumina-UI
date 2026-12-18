@@ -1,0 +1,7 @@
+/* Every Lumina element sizes with border-box, even without a CSS reset.
+   :where() keeps specificity at zero so your styles always win. */
+:where([class^="lumina-"], [class*=" lumina-"]),
+:where([class^="lumina-"], [class*=" lumina-"])::before,
+:where([class^="lumina-"], [class*=" lumina-"])::after {
+  box-sizing: border-box;
+}

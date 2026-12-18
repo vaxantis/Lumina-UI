@@ -27,10 +27,12 @@ export const AccordionTrigger = React.forwardRef<HTMLButtonElement, React.Compon
     <RadixAccordion.Header className="lumina-accordion__header">
       <RadixAccordion.Trigger ref={ref} className={clsx('lumina-accordion__trigger', className)} {...props}>
         {children}
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+        {/* Plus → minus, driven by CSS via [data-state="open"] */}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"
+          fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
           className="lumina-accordion__icon" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
+          <path d="M3 8h10" />
+          <path className="lumina-accordion__icon-v" d="M8 3v10" />
         </svg>
       </RadixAccordion.Trigger>
     </RadixAccordion.Header>

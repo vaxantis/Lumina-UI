@@ -23,8 +23,9 @@ export const Switch = React.forwardRef<React.ElementRef<typeof RadixSwitch.Root>
         checked={checked} defaultChecked={defaultChecked} onCheckedChange={handleCheckedChange} {...props}>
         <RadixSwitch.Thumb asChild>
           <motion.span className="lumina-switch__thumb"
-            animate={{ x: isChecked ? '1rem' : '0rem' }}
-            transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 30 }} />
+            initial={false}
+            animate={{ x: isChecked ? '1.1875rem' : '0.1875rem' }}
+            transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 600, damping: 36, mass: 0.7 }} />
         </RadixSwitch.Thumb>
       </RadixSwitch.Root>
     )

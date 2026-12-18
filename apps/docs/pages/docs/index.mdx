@@ -1,0 +1,64 @@
+---
+title: Introduction
+---
+
+import { Callout } from 'nextra/components'
+
+# Lumina UI
+
+**Quiet, accessible React components — drawn in ink, lit with intent.**
+
+Lumina UI is a component library built on [Radix UI](https://www.radix-ui.com/) primitives and [Framer Motion](https://www.framer.com/motion/). Behaviour and accessibility come from Radix; motion comes from Framer; every visual decision is a CSS custom property you can override.
+
+## Ink & Lumen
+
+The design language has one rule: **colour means state.**
+
+- **Ink for structure.** Text, edges and primary actions are drawn in a single warm ink on paper (or paper on carbon in dark mode). No gradients, no glows, no second brand colour.
+- **Lumen for state.** One highlighter accent marks whatever is *on*, *checked*, *selected* or *focused* — a switch that's on, a checked box, the field you're typing in. When it appears, it is telling you something.
+- **Accessible by construction.** Text meets 4.5:1, control edges meet 3:1, focus is always visible, and every component has `forced-colors` and `prefers-reduced-motion` styles.
+
+<Callout>
+  Browse every component live on the [home page](/) — flip the theme switch in the header to see the
+  same tokens redraw the page in dark mode.
+</Callout>
+
+## Quick start
+
+### Option A — npm package
+
+```bash
+npm install @lumina-ui/react framer-motion
+```
+
+Import the styles once in your app:
+
+```ts
+import '@lumina-ui/react/styles'
+```
+
+Use components:
+
+```tsx
+import { Button } from '@lumina-ui/react'
+
+export default function Page() {
+  return <Button variant="accent">Click me</Button>
+}
+```
+
+### Option B — CLI (copy-paste)
+
+```bash
+npx lumina-ui init      # adds lumina-tokens.css to your project
+npx lumina-ui add button
+```
+
+<Callout type="info">
+  The CLI copies the component source into your project so you own and can edit it freely.
+  Install the listed peer dependencies after each `add`.
+</Callout>
+
+## Philosophy
+
+Lumina UI wraps Radix UI primitives — all accessibility behaviour (focus traps, keyboard navigation, ARIA attributes) comes from Radix for free. Framer Motion handles animations with a `useReducedMotion` gate on every component, so users who prefer reduced motion are always respected. The stylesheet is plain CSS on custom properties: no runtime, no build plugin, no specificity battles.

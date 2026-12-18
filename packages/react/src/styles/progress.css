@@ -1,35 +1,62 @@
 .lumina-progress {
   position: relative;
-  height: 0.5rem;
   width: 100%;
+  height: 0.375rem;
   overflow: hidden;
   border-radius: var(--lumina-radius-full);
-  background-color: var(--lumina-color-surface-raised);
-  box-shadow: var(--lumina-shadow-xs) inset;
+  background-color: var(--lumina-color-surface-hover);
+  /* Safari: keep overflow clipping on the rounded corners while animating */
+  isolation: isolate;
 }
 
 .lumina-progress__indicator {
-  height: 100%;
   width: 100%;
+  height: 100%;
   border-radius: var(--lumina-radius-full);
+  background-color: var(--lumina-color-foreground);
 }
 
-.lumina-progress--default .lumina-progress__indicator {
-  background: var(--lumina-gradient-primary);
-  box-shadow: 0 0 8px var(--lumina-color-primary-glow);
+.lumina-progress--lumen .lumina-progress__indicator {
+  background-color: var(--lumina-color-lumen);
+  box-shadow: inset 0 0 0 1px oklch(0.205 0.012 65 / 22%);
 }
 
 .lumina-progress--success .lumina-progress__indicator {
-  background: linear-gradient(90deg, oklch(0.50 0.18 150), oklch(0.55 0.18 165));
-  box-shadow: 0 0 8px oklch(0.50 0.18 150 / 40%);
+  background-color: var(--lumina-color-success);
 }
 
 .lumina-progress--warning .lumina-progress__indicator {
-  background: linear-gradient(90deg, oklch(0.65 0.18 70), oklch(0.68 0.18 55));
-  box-shadow: 0 0 8px oklch(0.65 0.18 70 / 40%);
+  background-color: var(--lumina-color-warning);
 }
 
 .lumina-progress--destructive .lumina-progress__indicator {
-  background: var(--lumina-gradient-destructive);
-  box-shadow: 0 0 8px var(--lumina-color-destructive-glow);
+  background-color: var(--lumina-color-destructive);
+}
+
+@media (forced-colors: active) {
+  .lumina-progress {
+    border: 1px solid CanvasText;
+  }
+  .lumina-progress__indicator {
+    background-color: Highlight;
+  }
+}
+
+/* Indeterminate — no value: a short bar sweeps across */
+.lumina-progress[data-state="indeterminate"] .lumina-progress__indicator {
+  width: 40%;
+  animation: lumina-progress-sweep 1.4s var(--lumina-easing-default) infinite;
+}
+
+@keyframes lumina-progress-sweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumina-progress[data-state="indeterminate"] .lumina-progress__indicator {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
 }

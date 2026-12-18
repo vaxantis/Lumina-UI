@@ -55,21 +55,21 @@ export const AccordionTrigger = React.forwardRef<
       {...props}
     >
       {children}
-      {/* Icon rotation is driven by CSS via [data-state="open"] */}
+      {/* Plus → minus, driven by CSS via [data-state="open"] */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"
-        viewBox="0 0 24 24"
+        viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
-        strokeLinejoin="round"
         className={cn('lumina-accordion__icon', iconClassName)}
         aria-hidden="true"
       >
-        <path d="M6 9l6 6 6-6" />
+        <path d="M3 8h10" />
+        <path className="lumina-accordion__icon-v" d="M8 3v10" />
       </svg>
     </RadixAccordion.Trigger>
   </RadixAccordion.Header>

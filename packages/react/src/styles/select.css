@@ -1,122 +1,120 @@
+/* ── Trigger (matches Input) ─────────────────────── */
 .lumina-select__trigger {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--lumina-space-2);
   width: 100%;
-  height: 2.5rem;
-  padding: 0 var(--lumina-space-3);
+  height: var(--lumina-control-height-md);
+  padding: 0 var(--lumina-space-2) 0 var(--lumina-space-3);
+  border: 1px solid var(--lumina-color-input);
+  border-radius: var(--lumina-radius-md);
+  background-color: var(--lumina-color-surface);
+  color: var(--lumina-color-foreground);
   font-family: var(--lumina-font-sans);
   font-size: var(--lumina-font-size-sm);
-  color: var(--lumina-color-foreground);
-  background-color: var(--lumina-color-surface);
-  border: 1px solid var(--lumina-color-border);
-  border-radius: var(--lumina-radius-md);
+  line-height: 1;
+  text-align: left;
   cursor: pointer;
   user-select: none;
   box-shadow: var(--lumina-shadow-xs);
   transition:
     border-color var(--lumina-duration-fast) var(--lumina-easing-default),
-    box-shadow var(--lumina-duration-normal) var(--lumina-easing-default);
+    box-shadow var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
-.lumina-select__trigger:hover {
-  border-color: oklch(0.63 0.22 265 / 50%);
+.lumina-select__trigger > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lumina-select__trigger:hover:not(:disabled) {
+  border-color: var(--lumina-color-foreground-muted);
 }
 
 .lumina-select__trigger:focus-visible,
 .lumina-select__trigger[data-state="open"] {
   outline: none;
-  border-color: var(--lumina-color-primary);
-  box-shadow: 0 0 0 3px var(--lumina-color-ring), var(--lumina-shadow-sm);
+  border-color: var(--lumina-color-ring);
+  box-shadow: 0 0 0 3px var(--lumina-color-ring-halo);
 }
 
 .lumina-select__trigger:disabled {
-  pointer-events: none;
-  opacity: 0.45;
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
-.lumina-select__trigger[data-placeholder] .lumina-select__placeholder,
-.lumina-select__trigger [data-radix-select-value]:empty::before {
-  color: var(--lumina-color-foreground-muted);
-  opacity: 0.6;
+.lumina-select__trigger[data-placeholder] {
+  color: var(--lumina-color-foreground-subtle);
 }
 
 .lumina-select__icon {
   flex-shrink: 0;
   color: var(--lumina-color-foreground-muted);
-  transition: transform var(--lumina-duration-normal) var(--lumina-easing-spring);
 }
 
-.lumina-select__trigger[data-state="open"] .lumina-select__icon {
-  transform: rotate(180deg);
-}
-
-/* ── Dropdown content ────────────────────────────── */
-
+/* ── Popover ─────────────────────────────────────── */
 .lumina-select__content {
   position: relative;
-  z-index: 100;
+  z-index: var(--lumina-z-popover);
   min-width: var(--radix-select-trigger-width);
   max-height: var(--radix-select-content-available-height);
   overflow: hidden;
-  background-color: var(--lumina-color-surface);
   border: 1px solid var(--lumina-color-border);
   border-radius: var(--lumina-radius-lg);
-  box-shadow:
-    var(--lumina-shadow-xl),
-    0 0 0 1px var(--lumina-color-border),
-    0 0 30px var(--lumina-color-primary-glow);
-  background-image: linear-gradient(to bottom, oklch(1 0 0 / 4%) 0%, transparent 3rem);
+  background-color: var(--lumina-color-surface-raised);
+  color: var(--lumina-color-foreground);
+  box-shadow: var(--lumina-shadow-lg);
+  transform-origin: var(--radix-select-content-transform-origin);
 }
 
-/* Radix's built-in open/close animation */
 .lumina-select__content[data-state="open"] {
-  animation: lumina-select-in 0.12s ease-out;
+  animation: lumina-select-in var(--lumina-duration-normal) var(--lumina-easing-out);
 }
+
 .lumina-select__content[data-state="closed"] {
-  animation: lumina-select-out 0.1s ease-in;
+  animation: lumina-select-out var(--lumina-duration-fast) var(--lumina-easing-in);
 }
 
 @keyframes lumina-select-in {
-  from { opacity: 0; transform: scaleY(0.96) translateY(-4px); }
-  to   { opacity: 1; transform: scaleY(1) translateY(0); }
+  from { opacity: 0; transform: scale(0.97) translateY(-2px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes lumina-select-out {
-  from { opacity: 1; transform: scaleY(1) translateY(0); }
-  to   { opacity: 0; transform: scaleY(0.96) translateY(-4px); }
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 
 .lumina-select__viewport {
-  padding: 0.25rem;
+  padding: var(--lumina-space-1);
 }
 
 /* ── Items ───────────────────────────────────────── */
-
 .lumina-select__item {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--lumina-space-2);
-  padding: 0.5rem var(--lumina-space-3) 0.5rem 0.5rem;
+  justify-content: space-between;
+  gap: var(--lumina-space-3);
+  min-height: var(--lumina-control-height-sm);
+  padding: var(--lumina-space-1-5) var(--lumina-space-2);
+  border-radius: var(--lumina-radius-sm);
   font-family: var(--lumina-font-sans);
   font-size: var(--lumina-font-size-sm);
   color: var(--lumina-color-foreground);
-  border-radius: var(--lumina-radius-md);
   cursor: pointer;
   outline: none;
   user-select: none;
-  transition: background-color var(--lumina-duration-fast) var(--lumina-easing-default), color var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
-.lumina-select__item:hover,
 .lumina-select__item[data-highlighted] {
-  background-color: var(--lumina-color-accent);
-  color: var(--lumina-color-primary);
+  background-color: var(--lumina-color-surface-hover);
 }
 
 .lumina-select__item[data-state="checked"] {
-  color: var(--lumina-color-primary);
+  font-weight: var(--lumina-font-weight-medium);
 }
 
 .lumina-select__item[data-disabled] {
@@ -125,34 +123,46 @@
 }
 
 .lumina-select__item-indicator {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
   flex-shrink: 0;
-  color: var(--lumina-color-primary);
+  border-radius: var(--lumina-radius-xs);
+  background-color: var(--lumina-color-lumen);
+  color: var(--lumina-color-lumen-foreground);
 }
 
 .lumina-select__label {
-  padding: 0.375rem var(--lumina-space-3);
-  font-family: var(--lumina-font-sans);
-  font-size: var(--lumina-font-size-xs);
-  font-weight: var(--lumina-font-weight-semibold);
-  color: var(--lumina-color-foreground-muted);
-  letter-spacing: 0.05em;
+  padding: var(--lumina-space-2) var(--lumina-space-2) var(--lumina-space-1);
+  font-family: var(--lumina-font-mono);
+  font-size: var(--lumina-font-size-2xs);
+  font-weight: var(--lumina-font-weight-medium);
+  letter-spacing: var(--lumina-tracking-wide);
   text-transform: uppercase;
+  color: var(--lumina-color-foreground-muted);
 }
 
 .lumina-select__separator {
   height: 1px;
+  margin: var(--lumina-space-1) calc(var(--lumina-space-1) * -1);
   background-color: var(--lumina-color-border);
-  margin: 0.25rem 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lumina-select__trigger {
+    transition: none;
+  }
   .lumina-select__content[data-state="open"],
   .lumina-select__content[data-state="closed"] {
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lumina-select__item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }

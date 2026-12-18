@@ -4,11 +4,16 @@
   align-items: center;
   justify-content: center;
   gap: var(--lumina-space-2);
+  height: var(--lumina-control-height-md);
+  padding: 0 var(--lumina-space-4);
   font-family: var(--lumina-font-sans);
+  font-size: var(--lumina-font-size-sm);
   font-weight: var(--lumina-font-weight-medium);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--lumina-tracking-tight);
   text-decoration: none;
+  color: var(--lumina-color-foreground);
+  background-color: transparent;
   border: 1px solid transparent;
   border-radius: var(--lumina-radius-md);
   cursor: pointer;
@@ -16,155 +21,146 @@
   white-space: nowrap;
   vertical-align: middle;
   -webkit-tap-highlight-color: transparent;
-  /* No transform in transition — Framer Motion owns whileTap scale */
+  /* No transform here — Framer Motion owns the press animation */
   transition:
-    background var(--lumina-duration-fast) var(--lumina-easing-default),
     background-color var(--lumina-duration-fast) var(--lumina-easing-default),
     border-color var(--lumina-duration-fast) var(--lumina-easing-default),
     color var(--lumina-duration-fast) var(--lumina-easing-default),
-    box-shadow var(--lumina-duration-normal) var(--lumina-easing-default);
+    box-shadow var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
 .lumina-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--lumina-color-ring);
+  outline: var(--lumina-focus-width) solid var(--lumina-color-ring);
+  outline-offset: var(--lumina-focus-offset);
+}
+
+.lumina-button:disabled,
+.lumina-button[aria-disabled="true"],
+.lumina-button[data-loading="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .lumina-button:disabled,
 .lumina-button[data-loading="true"] {
   pointer-events: none;
-  opacity: 0.45;
+}
+
+.lumina-button svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
 }
 
 /* ── Sizes ───────────────────────────────────────── */
 .lumina-button--sm {
-  height: 2rem;
+  height: var(--lumina-control-height-sm);
   padding: 0 var(--lumina-space-3);
   font-size: var(--lumina-font-size-xs);
+  gap: var(--lumina-space-1-5);
   border-radius: var(--lumina-radius-sm);
-  gap: var(--lumina-space-1);
 }
 
 .lumina-button--md {
-  height: 2.5rem;
+  height: var(--lumina-control-height-md);
   padding: 0 var(--lumina-space-4);
-  font-size: var(--lumina-font-size-sm);
 }
 
 .lumina-button--lg {
-  height: 3rem;
-  padding: 0 var(--lumina-space-6);
+  height: var(--lumina-control-height-lg);
+  padding: 0 var(--lumina-space-5);
   font-size: var(--lumina-font-size-base);
   border-radius: var(--lumina-radius-lg);
-  letter-spacing: -0.015em;
 }
 
 /* ── Variants ────────────────────────────────────── */
 
-/* Default — gradient indigo → violet */
+/* Default — solid ink */
 .lumina-button--default {
-  background: var(--lumina-gradient-primary);
+  background-color: var(--lumina-color-primary);
   color: var(--lumina-color-primary-foreground);
-  border-color: transparent;
-  box-shadow:
-    0 1px 0 oklch(1 0 0 / 15%) inset,
-    0 2px 8px var(--lumina-color-primary-glow),
-    var(--lumina-shadow-xs);
+  box-shadow: var(--lumina-shadow-sm);
 }
 
-.lumina-button--default:hover:not(:disabled) {
-  box-shadow:
-    0 1px 0 oklch(1 0 0 / 15%) inset,
-    0 4px 20px var(--lumina-color-primary-glow),
-    0 1px 3px oklch(0 0 0 / 20%);
-  filter: brightness(1.1);
+.lumina-button--default:hover {
+  background-color: var(--lumina-color-primary-hover);
 }
 
-/* Secondary — glass */
+/* Accent — the lumen button. Use once per view. */
+.lumina-button--accent {
+  background-color: var(--lumina-color-lumen);
+  color: var(--lumina-color-lumen-foreground);
+  border-color: oklch(0.205 0.012 65 / 14%);
+  box-shadow: var(--lumina-shadow-sm);
+}
+
+.lumina-button--accent:hover {
+  background-color: var(--lumina-color-lumen-hover);
+}
+
+/* Secondary — sunken neutral */
 .lumina-button--secondary {
   background-color: var(--lumina-color-secondary);
   color: var(--lumina-color-secondary-foreground);
+}
+
+.lumina-button--secondary:hover {
+  background-color: var(--lumina-color-secondary-hover);
+}
+
+/* Outline — paper with a hairline */
+.lumina-button--outline {
+  background-color: var(--lumina-color-surface);
+  color: var(--lumina-color-foreground);
   border-color: var(--lumina-color-border);
   box-shadow: var(--lumina-shadow-xs);
 }
 
-.lumina-button--secondary:hover:not(:disabled) {
-  background-color: var(--lumina-color-surface-raised);
-  border-color: oklch(0.63 0.22 265 / 40%);
-  color: var(--lumina-color-primary);
+.lumina-button--outline:hover {
+  background-color: var(--lumina-color-surface-sunken);
+  border-color: var(--lumina-color-border-strong);
 }
 
-/* Destructive — gradient red */
-.lumina-button--destructive {
-  background: var(--lumina-gradient-destructive);
-  color: var(--lumina-color-destructive-foreground);
-  border-color: transparent;
-  box-shadow:
-    0 1px 0 oklch(1 0 0 / 12%) inset,
-    0 2px 8px var(--lumina-color-destructive-glow),
-    var(--lumina-shadow-xs);
-}
-
-.lumina-button--destructive:hover:not(:disabled) {
-  box-shadow:
-    0 1px 0 oklch(1 0 0 / 12%) inset,
-    0 4px 20px var(--lumina-color-destructive-glow);
-  filter: brightness(1.1);
-}
-
-/* Outline */
-.lumina-button--outline {
-  background-color: transparent;
-  color: var(--lumina-color-foreground);
-  border-color: var(--lumina-color-border);
-}
-
-.lumina-button--outline:hover:not(:disabled) {
-  background-color: var(--lumina-color-surface);
-  border-color: var(--lumina-color-primary);
-  color: var(--lumina-color-primary);
-  box-shadow: 0 0 0 1px var(--lumina-color-primary-glow);
-}
-
-/* Ghost */
+/* Ghost — no chrome until hovered */
 .lumina-button--ghost {
-  background-color: transparent;
   color: var(--lumina-color-foreground-muted);
-  border-color: transparent;
 }
 
-.lumina-button--ghost:hover:not(:disabled) {
-  background-color: var(--lumina-color-surface);
+.lumina-button--ghost:hover {
+  background-color: var(--lumina-color-surface-hover);
   color: var(--lumina-color-foreground);
-  border-color: var(--lumina-color-border);
 }
 
-/* Link */
+/* Destructive */
+.lumina-button--destructive {
+  background-color: var(--lumina-color-destructive);
+  color: var(--lumina-color-destructive-foreground);
+  box-shadow: var(--lumina-shadow-sm);
+}
+
+.lumina-button--destructive:hover {
+  background-color: var(--lumina-color-destructive-hover);
+}
+
+/* Link — a highlighter stroke that fills on hover */
 .lumina-button--link {
-  background-color: transparent;
-  color: var(--lumina-color-primary);
-  border-color: transparent;
-  text-decoration: none;
   height: auto;
-  padding: 0;
-  position: relative;
+  padding: 0 0.125em;
+  border: 0;
+  border-radius: var(--lumina-radius-xs);
+  color: var(--lumina-color-foreground);
+  background-image: linear-gradient(var(--lumina-color-lumen), var(--lumina-color-lumen));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.3em;
+  transition:
+    background-size var(--lumina-duration-normal) var(--lumina-easing-out),
+    color var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
-.lumina-button--link::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--lumina-duration-normal) var(--lumina-easing-out);
-}
-
-.lumina-button--link:hover::after {
-  transform: scaleX(1);
+.lumina-button--link:hover {
+  background-size: 100% 100%;
+  color: var(--lumina-color-lumen-foreground);
 }
 
 /* ── Spinner ─────────────────────────────────────── */
@@ -176,14 +172,17 @@
   border-top-color: transparent;
   border-radius: var(--lumina-radius-full);
   flex-shrink: 0;
-  opacity: 0.7;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lumina-button {
+  .lumina-button,
+  .lumina-button--link {
     transition: none;
   }
-  .lumina-button::after {
-    transition: none;
+}
+
+@media (forced-colors: active) {
+  .lumina-button {
+    border-color: ButtonText;
   }
 }

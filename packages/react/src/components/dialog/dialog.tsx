@@ -4,12 +4,7 @@ import * as React from 'react'
 import * as RadixDialog from '@radix-ui/react-dialog'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { cn } from '../../lib/cn'
-import {
-  fadeVariants,
-  dialogContentVariants,
-  defaultTransition,
-  fastTransition,
-} from '../../animations/variants'
+import { overlayVariants, dialogContentVariants, fadeVariants } from '../../animations/variants'
 
 /* ── Context ─────────────────────────────────────── */
 
@@ -82,44 +77,43 @@ function DialogContent({
 
   const contentVars = shouldReduceMotion ? fadeVariants : dialogContentVariants
 
-  // Use forceMount on the Portal so AnimatePresence can animate the exit.
-  // Do NOT use asChild here — AnimatePresence can't receive a forwarded ref.
+  // AnimatePresence wraps the Portal (not the other way round): Radix's Portal
+  // passes a ref to each child, which AnimatePresence cannot accept. The exit
+  // animations of the motion children below still run before the Portal unmounts.
   return (
-    <RadixDialog.Portal forceMount>
-      <AnimatePresence>
-        {open && (
-          <RadixDialog.Overlay forceMount className={cn('lumina-dialog-overlay', overlayClassName)} asChild>
+    <AnimatePresence>
+      {open && (
+        <RadixDialog.Portal forceMount>
+          <RadixDialog.Overlay
+            forceMount
+            asChild
+            className={cn('lumina-dialog-overlay', overlayClassName)}
+          >
             <motion.div
-              variants={fadeVariants}
+              variants={overlayVariants}
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={fastTransition}
             />
           </RadixDialog.Overlay>
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {open && (
           <RadixDialog.Content
             forceMount
-            className={cn('lumina-dialog-content', className)}
             asChild
+            className={cn('lumina-dialog-content', className)}
           >
             <motion.div
               variants={contentVars}
               initial="initial"
               animate="animate"
               exit="exit"
-              transition={defaultTransition}
               {...(props as React.ComponentPropsWithoutRef<typeof motion.div>)}
             >
               {children}
             </motion.div>
           </RadixDialog.Content>
-        )}
-      </AnimatePresence>
-    </RadixDialog.Portal>
+        </RadixDialog.Portal>
+      )}
+    </AnimatePresence>
   )
 }
 

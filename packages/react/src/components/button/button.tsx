@@ -5,7 +5,14 @@ import { Slot } from '@radix-ui/react-slot'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
 import { cn } from '../../lib/cn'
 
-export type ButtonVariant = 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
+export type ButtonVariant =
+  | 'default'
+  | 'accent'
+  | 'secondary'
+  | 'destructive'
+  | 'outline'
+  | 'ghost'
+  | 'link'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export interface ButtonProps extends React.ComponentPropsWithoutRef<'button'> {
@@ -59,8 +66,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled ?? loading}
         data-loading={loading ? 'true' : undefined}
         aria-busy={loading || undefined}
-        {...(shouldReduceMotion ? {} : { whileTap: { scale: 0.97 } })}
-        transition={{ duration: 0.1 }}
+        {...(shouldReduceMotion || variant === 'link' ? {} : { whileTap: { scale: 0.98, y: 0.5 } })}
+        transition={{ duration: 0.12, ease: [0.2, 0, 0, 1] }}
         {...motionProps}
       >
         {loading && (
