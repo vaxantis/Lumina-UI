@@ -16,7 +16,7 @@ describe('Progress', () => {
   })
 
   it('applies the variant class', () => {
-    render(<Progress value={10} variant="lumen" aria-label="Lit" />)
-    expect(screen.getByRole('progressbar')).toHaveClass('lumina-progress', 'lumina-progress--lumen')
+    render(<Progress value={10} variant="success" aria-label="Upload" />)
+    expect(screen.getByRole('progressbar')).toHaveClass('lumina-progress', 'lumina-progress--success')
   })
 })

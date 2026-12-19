@@ -3,7 +3,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { Button, Switch, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@lumina-ui/react'
 import { Logo } from '../components/Logo'
-import { HeroPanel } from '../components/landing/HeroPanel'
+import { HeroStage } from '../components/landing/HeroStage'
 import { Specimens } from '../components/landing/Specimens'
 import { Tokens } from '../components/landing/Tokens'
 import { ArrowRightIcon, CheckIcon, CopyIcon, GitHubIcon, MoonIcon, SunIcon } from '../components/landing/icons'
@@ -51,10 +51,10 @@ export default function Home() {
   return (
     <TooltipProvider delayDuration={250}>
       <Head>
-        <title>Lumina UI — Quiet React components, lit with intent</title>
+        <title>Lumina UI — Calm, accessible React components</title>
         <meta
           name="description"
-          content="An accessible React component library drawn in ink and lit by a single accent. Radix primitives, Framer Motion, CSS tokens and a CLI."
+          content="An accessible React component library with soft surfaces and one clear accent. Radix primitives, Framer Motion, CSS tokens and a CLI."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -99,39 +99,30 @@ export default function Home() {
         <main id="main">
           {/* ── Hero ───────────────────────────────── */}
           <section className={s.hero}>
-            <div className={`${s.container} ${s.heroGrid}`}>
-              <div>
-                <span className={s.eyebrow}>
-                  <span className={s.lampDot} />
-                  React 18 · Radix · Framer Motion · MIT
-                </span>
-                <h1 className={s.display}>
-                  Quiet components, lit with <span className={s.mark}>intent.</span>
-                </h1>
-                <p className={s.lede}>
-                  Lumina is an accessible React component library drawn in <strong>ink</strong> and lit by a
-                  single accent. Structure stays quiet; whatever is on, selected or focused glows{' '}
-                  <strong>lumen</strong>.
-                </p>
-                <CopyInstall />
-                <div className={s.ctaRow}>
-                  <Button asChild size="lg">
-                    <Link href="/docs/getting-started">
-                      Read the docs <ArrowRightIcon />
-                    </Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline">
-                    <a href="#components">Browse components</a>
-                  </Button>
+            <div className={s.container}>
+              <HeroStage />
+              <div className={s.heroFoot}>
+                <div>
+                  <p className={s.lede}>
+                    Calm, accessible React components. <strong>Soft surfaces, one clear accent</strong> and motion
+                    that explains itself — built on Radix, themed with CSS variables.
+                  </p>
+                  <div className={s.ctaRow}>
+                    <Button asChild size="lg">
+                      <Link href="/docs/getting-started">
+                        Get started <ArrowRightIcon />
+                      </Link>
+                    </Button>
+                    <CopyInstall />
+                  </div>
                 </div>
                 <ul className={s.facts}>
                   <li><b>16</b> components</li>
                   <li><b>4.5:1</b> text contrast</li>
                   <li><b>3:1</b> control edges</li>
-                  <li><b>0</b> gradients</li>
+                  <li><b>1</b> accent colour</li>
                 </ul>
               </div>
-              <HeroPanel />
             </div>
           </section>
 
@@ -141,39 +132,39 @@ export default function Home() {
               <div className={s.sectionHead}>
                 <span className={s.eyebrow}>Design language</span>
                 <div>
-                  <h2 id="principles-title" className={s.h2}>Ink &amp; Lumen</h2>
+                  <h2 id="principles-title" className={s.h2}>Calm by default.</h2>
                 </div>
               </div>
               <div className={s.principles}>
                 <div className={s.principle}>
                   <div className={s.principleVisual} aria-hidden="true">
-                    <span className={s.inkBar} />
-                    <span className={`${s.inkBar} ${s.thin}`} />
+                    <span className={s.miniCard} />
+                    <span className={`${s.miniCard} ${s.miniCardBack}`} />
                   </div>
-                  <span className={`${s.mono} ${s.specNum}`}>01</span>
-                  <h3>Ink for structure</h3>
+                  <span className={s.specNum}>01</span>
+                  <h3>Soft surfaces</h3>
                   <p>
-                    Text, edges and primary actions are drawn in one warm ink on paper. No gradients, no glows, no
-                    second brand colour competing for attention.
+                    White cards float on a quiet grey canvas. Generous radii and diffuse shadows give depth without
+                    lines everywhere.
                   </p>
                 </div>
                 <div className={s.principle}>
                   <div className={s.principleVisual} aria-hidden="true">
                     <Switch defaultChecked tabIndex={-1} aria-hidden="true" style={{ pointerEvents: 'none' }} />
-                    <span className={s.lampDot} />
+                    <span className={s.dot} />
                   </div>
-                  <span className={`${s.mono} ${s.specNum}`}>02</span>
-                  <h3>Lumen for state</h3>
+                  <span className={s.specNum}>02</span>
+                  <h3>One accent, used with intent</h3>
                   <p>
-                    One highlighter accent marks what is on, chosen or focused. When it appears it carries meaning,
-                    so state is never ambiguous.
+                    A single clear blue marks the primary action and whatever is on, chosen or focused. Everything
+                    else stays neutral, so state is never ambiguous.
                   </p>
                 </div>
                 <div className={s.principle}>
                   <div className={s.principleVisual} aria-hidden="true">
-                    <span className={`${s.mono}`} style={{ fontSize: '1.25rem' }}>4.5 : 1</span>
+                    <span className={s.ratio}>4.5 : 1</span>
                   </div>
-                  <span className={`${s.mono} ${s.specNum}`}>03</span>
+                  <span className={s.specNum}>03</span>
                   <h3>Accessible by construction</h3>
                   <p>
                     Radix primitives for behaviour. Contrast-checked tokens, visible focus, forced-colors support and
@@ -223,7 +214,7 @@ export default function Home() {
             <div className={`${s.container} ${s.bandGrid}`}>
               <div>
                 <span className={s.eyebrow}>
-                  <span className={s.lampDot} /> Package or CLI
+                  <span className={s.dot} /> Package or CLI
                 </span>
                 <h2 id="own-title" className={s.h2}>
                   Copy it. Own it.
@@ -233,7 +224,7 @@ export default function Home() {
                   with <code>.{dark ? 'lumina-light' : 'lumina-dark'}</code> — themes scope to any subtree.
                 </p>
                 <div className={s.ctaRow} style={{ marginTop: '2rem' }}>
-                  <Button asChild size="lg" variant="accent">
+                  <Button asChild size="lg">
                     <Link href="/docs/getting-started">
                       Get started <ArrowRightIcon />
                     </Link>

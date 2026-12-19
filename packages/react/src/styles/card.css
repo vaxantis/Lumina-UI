@@ -2,11 +2,11 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--lumina-color-border);
-  border-radius: var(--lumina-radius-xl);
+  border-radius: var(--lumina-radius-2xl);
   background-color: var(--lumina-color-surface);
   color: var(--lumina-color-foreground);
   font-family: var(--lumina-font-sans);
-  box-shadow: var(--lumina-shadow-xs);
+  box-shadow: var(--lumina-shadow-sm);
 }
 
 .lumina-card__header {

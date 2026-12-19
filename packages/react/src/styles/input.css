@@ -27,12 +27,14 @@
   border-color: var(--lumina-color-foreground-muted);
 }
 
-/* Focus: ink edge + a highlighter halo */
+/* Focus: an accent edge wrapped in a soft halo */
 .lumina-input:focus,
 .lumina-input:focus-visible {
   outline: none;
   border-color: var(--lumina-color-ring);
-  box-shadow: 0 0 0 3px var(--lumina-color-ring-halo);
+  box-shadow:
+    0 0 0 0.5px var(--lumina-color-ring),
+    0 0 0 var(--lumina-focus-halo) var(--lumina-color-ring-halo);
 }
 
 .lumina-input:disabled {
@@ -53,7 +55,9 @@
 .lumina-input[aria-invalid="true"]:focus,
 .lumina-input[aria-invalid="true"]:focus-visible {
   border-color: var(--lumina-color-destructive);
-  box-shadow: 0 0 0 3px var(--lumina-color-destructive-soft);
+  box-shadow:
+    0 0 0 0.5px var(--lumina-color-destructive),
+    0 0 0 var(--lumina-focus-halo) var(--lumina-color-destructive-soft);
 }
 
 .lumina-input[type="file"] {

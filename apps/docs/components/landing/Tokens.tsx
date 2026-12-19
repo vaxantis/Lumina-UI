@@ -2,21 +2,21 @@ import * as React from 'react'
 import s from '../../styles/landing.module.css'
 
 const colors = [
-  { token: 'background', note: 'Paper / carbon' },
+  { token: 'background', note: 'Canvas' },
   { token: 'surface', note: 'Cards, fields' },
-  { token: 'surface-sunken', note: 'Tracks, wells' },
+  { token: 'track', note: 'Off switches, rails' },
   { token: 'border', note: 'Hairlines' },
   { token: 'border-strong', note: 'Control edges · 3:1' },
+  { token: 'foreground', note: 'Text' },
   { token: 'foreground-muted', note: 'Secondary text · 4.5:1' },
-  { token: 'foreground', note: 'Ink' },
-  { token: 'lumen', note: 'State — on, selected, focus' },
+  { token: 'primary', note: 'Action, on, focus' },
+  { token: 'primary-soft', note: 'Tints, halos' },
   { token: 'success', note: 'Status' },
   { token: 'warning', note: 'Status' },
   { token: 'destructive', note: 'Status · irreversible' },
-  { token: 'overlay', note: 'Behind dialogs' },
 ]
 
-const radii = ['sm', 'md', 'lg', 'xl', '2xl']
+const radii = ['sm', 'md', 'lg', 'xl', '2xl', '3xl']
 const shadows = ['xs', 'sm', 'md', 'lg', 'xl']
 
 /** Live swatches: values are read back from the cascade, so they change with the theme. */

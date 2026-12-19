@@ -75,16 +75,15 @@
 /* ── Segmented (default) ─────────────────────────── */
 .lumina-tabs__list--segmented {
   gap: var(--lumina-space-0-5);
-  padding: 0.1875rem;
-  border: 1px solid var(--lumina-color-border);
+  padding: 0.25rem;
   border-radius: var(--lumina-radius-lg);
-  background-color: var(--lumina-color-surface-sunken);
+  background-color: var(--lumina-color-secondary);
 }
 
 .lumina-tabs__list--segmented .lumina-tabs__trigger {
   height: calc(var(--lumina-control-height-md) - 0.5rem);
   padding: 0 var(--lumina-space-3);
-  border-radius: var(--lumina-radius-md);
+  border-radius: calc(var(--lumina-radius-lg) - 0.25rem);
 }
 
 .lumina-tabs__list--segmented .lumina-tabs__indicator {
@@ -92,7 +91,7 @@
   border-radius: inherit;
   background-color: var(--lumina-color-surface-raised);
   box-shadow:
-    0 0 0 1px var(--lumina-color-border),
+    0 0 0 0.5px var(--lumina-color-border),
     var(--lumina-shadow-sm);
 }
 

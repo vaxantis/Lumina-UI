@@ -8,7 +8,7 @@
   padding: 0 var(--lumina-space-4);
   font-family: var(--lumina-font-sans);
   font-size: var(--lumina-font-size-sm);
-  font-weight: var(--lumina-font-weight-medium);
+  font-weight: var(--lumina-font-weight-semibold);
   line-height: 1;
   letter-spacing: var(--lumina-tracking-tight);
   text-decoration: none;
@@ -75,30 +75,28 @@
 
 /* ── Variants ────────────────────────────────────── */
 
-/* Default — solid ink */
+/* Default — the primary action, in the accent blue */
 .lumina-button--default {
   background-color: var(--lumina-color-primary);
   color: var(--lumina-color-primary-foreground);
-  box-shadow: var(--lumina-shadow-sm);
+  box-shadow: var(--lumina-shadow-sm), inset 0 1px 0 oklch(1 0 0 / 12%);
 }
 
 .lumina-button--default:hover {
   background-color: var(--lumina-color-primary-hover);
 }
 
-/* Accent — the lumen button. Use once per view. */
-.lumina-button--accent {
-  background-color: var(--lumina-color-lumen);
-  color: var(--lumina-color-lumen-foreground);
-  border-color: oklch(0.205 0.012 65 / 14%);
-  box-shadow: var(--lumina-shadow-sm);
+/* Soft — a tinted blue for secondary emphasis */
+.lumina-button--soft {
+  background-color: var(--lumina-color-primary-soft);
+  color: var(--lumina-color-primary-soft-foreground);
 }
 
-.lumina-button--accent:hover {
-  background-color: var(--lumina-color-lumen-hover);
+.lumina-button--soft:hover {
+  background-color: var(--lumina-color-primary-soft-hover);
 }
 
-/* Secondary — sunken neutral */
+/* Secondary — quiet grey */
 .lumina-button--secondary {
   background-color: var(--lumina-color-secondary);
   color: var(--lumina-color-secondary-foreground);
@@ -108,7 +106,7 @@
   background-color: var(--lumina-color-secondary-hover);
 }
 
-/* Outline — paper with a hairline */
+/* Outline — white with a hairline */
 .lumina-button--outline {
   background-color: var(--lumina-color-surface);
   color: var(--lumina-color-foreground);
@@ -118,7 +116,6 @@
 
 .lumina-button--outline:hover {
   background-color: var(--lumina-color-surface-sunken);
-  border-color: var(--lumina-color-border-strong);
 }
 
 /* Ghost — no chrome until hovered */
@@ -135,32 +132,29 @@
 .lumina-button--destructive {
   background-color: var(--lumina-color-destructive);
   color: var(--lumina-color-destructive-foreground);
-  box-shadow: var(--lumina-shadow-sm);
+  box-shadow: var(--lumina-shadow-sm), inset 0 1px 0 oklch(1 0 0 / 12%);
 }
 
 .lumina-button--destructive:hover {
   background-color: var(--lumina-color-destructive-hover);
 }
 
-/* Link — a highlighter stroke that fills on hover */
+/* Link — accent text, underlined on hover */
 .lumina-button--link {
   height: auto;
-  padding: 0 0.125em;
+  padding: 0;
   border: 0;
   border-radius: var(--lumina-radius-xs);
-  color: var(--lumina-color-foreground);
-  background-image: linear-gradient(var(--lumina-color-lumen), var(--lumina-color-lumen));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 0.3em;
-  transition:
-    background-size var(--lumina-duration-normal) var(--lumina-easing-out),
-    color var(--lumina-duration-fast) var(--lumina-easing-default);
+  color: var(--lumina-color-primary-soft-foreground);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
 .lumina-button--link:hover {
-  background-size: 100% 100%;
-  color: var(--lumina-color-lumen-foreground);
+  text-decoration-color: currentColor;
 }
 
 /* ── Spinner ─────────────────────────────────────── */

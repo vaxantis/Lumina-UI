@@ -1,4 +1,4 @@
-/* Off: paper square with a 3:1 edge. On: lit with lumen, inked check. */
+/* Off: a white square with a 3:1 edge. On: filled with the accent, white check. */
 .lumina-checkbox {
   position: relative;
   display: inline-flex;
@@ -11,7 +11,8 @@
   border-radius: var(--lumina-radius-sm);
   border: 1.5px solid var(--lumina-color-input);
   background-color: var(--lumina-color-surface);
-  color: var(--lumina-color-lumen-foreground);
+  color: var(--lumina-color-primary-foreground);
+  box-shadow: var(--lumina-shadow-xs);
   cursor: pointer;
   transition:
     background-color var(--lumina-duration-fast) var(--lumina-easing-default),
@@ -26,7 +27,7 @@
 }
 
 .lumina-checkbox:hover:not(:disabled) {
-  border-color: var(--lumina-color-foreground);
+  border-color: var(--lumina-color-primary);
 }
 
 .lumina-checkbox:focus-visible {
@@ -36,8 +37,14 @@
 
 .lumina-checkbox[data-state="checked"],
 .lumina-checkbox[data-state="indeterminate"] {
-  background-color: var(--lumina-color-lumen);
-  border-color: var(--lumina-color-lumen-foreground);
+  background-color: var(--lumina-color-primary);
+  border-color: var(--lumina-color-primary);
+}
+
+.lumina-checkbox[data-state="checked"]:hover:not(:disabled),
+.lumina-checkbox[data-state="indeterminate"]:hover:not(:disabled) {
+  background-color: var(--lumina-color-primary-hover);
+  border-color: var(--lumina-color-primary-hover);
 }
 
 .lumina-checkbox:disabled {

@@ -66,7 +66,7 @@ function Specimen({ num, name, description, imports, docs, children }: SpecimenP
   return (
     <article className={s.specimen} aria-labelledby={`spec-${id}`}>
       <div className={s.specMeta}>
-        <span className={`${s.mono} ${s.specNum}`}>{num}</span>
+        <span className={s.specNum}>{num}</span>
         <h3 id={`spec-${id}`} className={s.specName}>
           {name}
         </h3>
@@ -88,7 +88,7 @@ function Specimen({ num, name, description, imports, docs, children }: SpecimenP
 }
 
 function RowLabel({ children }: { children: React.ReactNode }) {
-  return <span className={`${s.mono} ${s.rowLabel}`}>{children}</span>
+  return <span className={s.rowLabel}>{children}</span>
 }
 
 /* ── 01 Button ─────────────────────────────────────── */
@@ -101,7 +101,7 @@ function ButtonSpecimen() {
         <RowLabel>variant</RowLabel>
         <div className={s.row}>
           <Button>Default</Button>
-          <Button variant="accent">Accent</Button>
+          <Button variant="soft">Soft</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="outline">Outline</Button>
           <Button variant="ghost">Ghost</Button>
@@ -450,7 +450,7 @@ function TooltipSpecimen() {
 const faq = [
   {
     q: 'Why only one accent colour?',
-    a: 'Because colour should mean something. Ink draws the interface; lumen marks state — on, checked, selected, focused. When the accent appears, it is telling you something.',
+    a: 'Because colour should mean something. Neutrals draw the interface; blue marks the primary action and whatever is on, checked, selected or focused. When the accent appears, it is telling you something.',
   },
   {
     q: 'Is it accessible?',
@@ -490,7 +490,7 @@ function BadgeSpecimen() {
         <RowLabel>variant</RowLabel>
         <div className={s.row}>
           <Badge>Default</Badge>
-          <Badge variant="lumen">Lumen</Badge>
+          <Badge variant="soft">Soft</Badge>
           <Badge variant="secondary">Secondary</Badge>
           <Badge variant="outline">Outline</Badge>
           <Badge variant="success">Success</Badge>
@@ -511,7 +511,7 @@ function BadgeSpecimen() {
             <span className="lumina-badge__dot" /> Outage
           </Badge>
           <Badge variant="outline">v0.1.0</Badge>
-          <Badge variant="lumen">New</Badge>
+          <Badge variant="soft">New</Badge>
           <Badge variant="secondary">12 open</Badge>
         </div>
       </div>
@@ -535,7 +535,7 @@ function CardSpecimen() {
       blurb: 'For teams with a design system to keep.',
       price: '$24',
       features: ['Unlimited projects', 'Theme builder', 'Priority support'],
-      cta: <Button variant="accent" className={s.fullWidth}>Upgrade to Team</Button>,
+      cta: <Button className={s.fullWidth}>Upgrade to Team</Button>,
       featured: true,
     },
   ]
@@ -547,7 +547,7 @@ function CardSpecimen() {
           <CardHeader>
             <div className={s.panelHead}>
               <CardTitle>{plan.name}</CardTitle>
-              {plan.featured && <Badge variant="lumen">Popular</Badge>}
+              {plan.featured && <Badge variant="soft">Popular</Badge>}
             </div>
             <CardDescription>{plan.blurb}</CardDescription>
           </CardHeader>
@@ -623,7 +623,6 @@ function ProgressSpecimen() {
         {(
           [
             ['Uploading assets', value, 'default'],
-            ['Storage used', 72, 'lumen'],
             ['Tests passing', 96, 'success'],
             ['Error budget', 38, 'warning'],
             ['Quota exceeded', 100, 'destructive'],
@@ -677,15 +676,15 @@ export function Specimens() {
   return (
     <div>
       <Specimen num="01" name="Button" imports="Button" docs="/docs/button"
-        description="Seven variants, three sizes, a loading state and asChild for links. The accent variant is lit — use it once per view.">
+        description="Seven variants, three sizes, a loading state and asChild for links. The blue default is the primary action — keep it to one per view.">
         <ButtonSpecimen />
       </Specimen>
       <Specimen num="02" name="Input" imports="Input, Textarea, Label" docs="/docs/input"
-        description="Text fields focus with an ink edge and a highlighter halo. Edges meet 3:1 contrast; invalid fields say so in colour and text.">
+        description="Fields focus with a blue edge and a soft halo. Edges meet 3:1 contrast; invalid fields say so in colour and text.">
         <InputSpecimen />
       </Specimen>
       <Specimen num="03" name="Checkbox & Switch" imports="Checkbox, Switch" docs="/docs/checkbox"
-        description="On means lit. Checked boxes and active switches fill with lumen and keep an ink edge, so state reads in any light.">
+        description="On means blue. Checked boxes and active switches fill with the accent; off states keep a 3:1 edge so they never disappear.">
         <ToggleSpecimen />
       </Specimen>
       <Specimen num="04" name="Select" imports="Select, SelectTrigger, SelectContent, SelectItem"
@@ -701,7 +700,7 @@ export function Specimens() {
         <DialogSpecimen />
       </Specimen>
       <Specimen num="07" name="Tooltip" imports="Tooltip, TooltipTrigger, TooltipContent" docs="/docs/tooltip"
-        description="Inverted labels — ink on paper, paper on carbon — that open on hover and on keyboard focus.">
+        description="Small inverted labels that open on hover and on keyboard focus, with room for a keyboard hint.">
         <TooltipSpecimen />
       </Specimen>
       <Specimen num="08" name="Accordion" imports="Accordion, AccordionItem" docs="/docs/accordion"
@@ -709,11 +708,11 @@ export function Specimens() {
         <AccordionSpecimen />
       </Specimen>
       <Specimen num="09" name="Badge" imports="Badge"
-        description="Small, square-shouldered labels. Status variants use tinted fills with text that still meets 4.5:1.">
+        description="Rounded labels for status and counts. Soft and status variants use tinted fills with text that still meets 4.5:1.">
         <BadgeSpecimen />
       </Specimen>
       <Specimen num="10" name="Card" imports="Card, CardHeader, CardContent, CardFooter"
-        description="Paper on paper: a hairline, a whisper of shadow and generous padding. Compose with Separator for rules.">
+        description="White surfaces with a hairline, a soft shadow and generous radius. Compose with Separator for rules.">
         <CardSpecimen />
       </Specimen>
       <Specimen num="11" name="Avatar" imports="Avatar, AvatarImage, AvatarFallback"
@@ -721,7 +720,7 @@ export function Specimens() {
         <AvatarSpecimen />
       </Specimen>
       <Specimen num="12" name="Progress" imports="Progress"
-        description="Determinate and indeterminate bars in ink, lumen and three status colours. Values are exposed to assistive tech.">
+        description="Determinate and indeterminate bars in the accent and three status colours. Values are exposed to assistive tech.">
         <ProgressSpecimen />
       </Specimen>
     </div>

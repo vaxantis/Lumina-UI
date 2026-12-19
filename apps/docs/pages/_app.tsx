@@ -1,14 +1,13 @@
 import * as React from 'react'
 import type { AppProps } from 'next/app'
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 // Order matters: Nextra's theme first, so the site overrides in site.css win
 // in production builds too (dev and prod otherwise order these differently).
 import 'nextra-theme-docs/style.css'
 import '@lumina-ui/react/styles'
 import '../styles/site.css'
 
-const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap' })
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], display: 'swap' })
+const sans = Inter({ subsets: ['latin'], display: 'swap' })
 const mono = JetBrains_Mono({ subsets: ['latin'], display: 'swap' })
 
 /**
@@ -40,7 +39,6 @@ export default function App({ Component, pageProps }: AppProps) {
       <style jsx global>{`
         :root {
           --font-sans: ${sans.style.fontFamily};
-          --font-serif: ${serif.style.fontFamily};
           --font-mono: ${mono.style.fontFamily};
           --lumina-font-sans: var(--font-sans);
           --lumina-font-mono: var(--font-mono);

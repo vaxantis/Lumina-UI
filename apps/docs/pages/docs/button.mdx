@@ -33,7 +33,7 @@ export default function Example() {
 
 ```tsx
 <Button variant="default">Default</Button>
-<Button variant="accent">Accent</Button>
+<Button variant="soft">Soft</Button>
 <Button variant="secondary">Secondary</Button>
 <Button variant="destructive">Destructive</Button>
 <Button variant="outline">Outline</Button>
@@ -41,9 +41,9 @@ export default function Example() {
 <Button variant="link">Link</Button>
 ```
 
-`default` is solid ink. `accent` is the lumen button — the one lit action in a view, such as
-the primary call to action on a page or the confirm button in a form. Reach for it once per screen;
-when everything glows, nothing does.
+`default` is the solid blue primary action, such as the confirm button in a form or the main
+call to action on a page. Keep it to one per view. `soft` is a blue tint for secondary emphasis,
+and `ghost` suits low-stakes actions like Cancel.
 
 ## Sizes
 
@@ -84,7 +84,7 @@ The button styling is applied to `<Link>` with no extra DOM wrapper.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'default' \| 'accent' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | Visual style |
+| `variant` | `'default' \| 'soft' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | Visual style |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `asChild` | `boolean` | `false` | Render as the child element |
 | `loading` | `boolean` | `false` | Show spinner and set aria-busy |
@@ -96,5 +96,5 @@ All other `<button>` HTML attributes are forwarded.
 
 - Uses native `<button>` — receives focus, `Enter`/`Space` activate it
 - `loading` sets `aria-busy` and `disabled` to prevent double-submit
-- Keyboard focus draws a 2px outline in `--lumina-color-ring` (ink in light, lumen in dark), offset from the edge, and falls back to system colours in forced-colors mode
+- Keyboard focus draws a 2px outline in `--lumina-color-ring` (the accent blue), offset from the edge, and falls back to system colours in forced-colors mode
 - Press animation disabled when `prefers-reduced-motion` is set

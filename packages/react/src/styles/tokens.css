@@ -1,29 +1,32 @@
 /* ─────────────────────────────────────────────────────────────
    Lumina UI — Design tokens
-   "Ink & Lumen": warm paper and ink neutrals carry structure;
-   a single highlighter accent (lumen) marks state — on, checked,
-   selected, focused. Nothing else is coloured.
+   Soft, cool neutrals and white surfaces carry structure; one clear
+   blue marks what matters — the primary action, on and checked
+   states, selection and focus. Generous radii, diffuse shadows.
+
+   Contrast: text pairs meet 4.5:1 and control edges 3:1, light and dark.
 
    Theming contract
-     :root                         light by default
+     :root                               light by default
      .lumina-dark / [data-theme=dark]    force dark (any subtree)
      .lumina-light / [data-theme=light]  force light (any subtree)
-     prefers-color-scheme: dark    applied to :root unless forced light
+     prefers-color-scheme: dark          applied to :root unless forced light
    ───────────────────────────────────────────────────────────── */
 
 /* ── Scale tokens (theme-independent) ─────────────────────────── */
 :root {
   /* Radius */
-  --lumina-radius-xs:   0.125rem;
-  --lumina-radius-sm:   0.25rem;
-  --lumina-radius-md:   0.375rem;
-  --lumina-radius-lg:   0.5rem;
-  --lumina-radius-xl:   0.75rem;
-  --lumina-radius-2xl:  1rem;
+  --lumina-radius-xs:   0.25rem;
+  --lumina-radius-sm:   0.375rem;
+  --lumina-radius-md:   0.625rem;
+  --lumina-radius-lg:   0.75rem;
+  --lumina-radius-xl:   1rem;
+  --lumina-radius-2xl:  1.25rem;
+  --lumina-radius-3xl:  1.75rem;
   --lumina-radius-full: 9999px;
 
   /* Typography — the library ships no webfonts; point these at yours */
-  --lumina-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lumina-font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --lumina-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
 
   --lumina-font-size-2xs:  0.6875rem;
@@ -43,8 +46,9 @@
   --lumina-font-weight-semibold: 600;
   --lumina-font-weight-bold:     700;
 
-  --lumina-tracking-tight: -0.011em;
-  --lumina-tracking-wide:  0.06em;
+  --lumina-tracking-tight:   -0.011em;
+  --lumina-tracking-tighter: -0.025em;
+  --lumina-tracking-wide:    0.06em;
 
   /* Spacing */
   --lumina-space-0-5: 0.125rem;
@@ -61,12 +65,13 @@
 
   /* Control heights — buttons, inputs, selects share these */
   --lumina-control-height-sm: 2rem;
-  --lumina-control-height-md: 2.25rem;
-  --lumina-control-height-lg: 2.75rem;
+  --lumina-control-height-md: 2.5rem;
+  --lumina-control-height-lg: 3rem;
 
-  /* Focus */
+  /* Focus — fields show an edge plus a halo; other controls an outline */
   --lumina-focus-width:  2px;
   --lumina-focus-offset: 2px;
+  --lumina-focus-halo:   4px;
 
   /* Layering */
   --lumina-z-overlay: 50;
@@ -83,203 +88,200 @@
   --lumina-easing-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ── Light — paper ────────────────────────────────────────────── */
+/* ── Light ────────────────────────────────────────────────────── */
 :root,
 .lumina-light,
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces */
-  --lumina-color-background:      oklch(0.982 0.005 85);
-  --lumina-color-surface:         oklch(0.997 0.002 85);
+  /* Surfaces — a soft grey canvas, white cards */
+  --lumina-color-background:      oklch(0.979 0.003 260);
+  --lumina-color-surface:         oklch(1 0 0);
   --lumina-color-surface-raised:  oklch(1 0 0);
-  --lumina-color-surface-sunken:  oklch(0.957 0.006 85);
-  --lumina-color-surface-hover:   oklch(0.937 0.007 85);
+  --lumina-color-surface-sunken:  oklch(0.958 0.004 260);
+  --lumina-color-surface-hover:   oklch(0.948 0.005 260);
 
-  /* Ink */
-  --lumina-color-foreground:        oklch(0.205 0.012 65);
-  --lumina-color-foreground-muted:  oklch(0.475 0.012 70);
-  --lumina-color-foreground-subtle: oklch(0.565 0.010 70);
-  --lumina-color-muted-foreground:  oklch(0.475 0.012 70); /* alias of foreground-muted */
+  /* Text */
+  --lumina-color-foreground:        oklch(0.205 0.008 265);
+  --lumina-color-foreground-muted:  oklch(0.49 0.012 265);
+  --lumina-color-foreground-subtle: oklch(0.57 0.012 265);
+  --lumina-color-muted-foreground:  oklch(0.49 0.012 265); /* alias of foreground-muted */
 
   /* Lines — border is decorative, border-strong meets 3:1 for control edges */
-  --lumina-color-border:        oklch(0.905 0.007 80);
-  --lumina-color-border-strong: oklch(0.64 0.010 75);
-  --lumina-color-input:         oklch(0.64 0.010 75);
+  --lumina-color-border:        oklch(0.918 0.005 260);
+  --lumina-color-border-strong: oklch(0.645 0.012 262);
+  --lumina-color-input:         oklch(0.645 0.012 262);
 
-  /* Primary — ink on paper */
-  --lumina-color-primary:            oklch(0.205 0.012 65);
-  --lumina-color-primary-hover:      oklch(0.32 0.012 65);
-  --lumina-color-primary-foreground: oklch(0.985 0.004 85);
+  /* Tracks — off switches, progress and other rails */
+  --lumina-color-track:         oklch(0.915 0.005 260);
 
-  /* Secondary — a quieter, sunken button */
-  --lumina-color-secondary:            oklch(0.945 0.007 85);
-  --lumina-color-secondary-hover:      oklch(0.915 0.008 85);
-  --lumina-color-secondary-foreground: oklch(0.205 0.012 65);
+  /* Primary — the one accent */
+  --lumina-color-primary:                 oklch(0.545 0.2 266);
+  --lumina-color-primary-hover:           oklch(0.495 0.2 266);
+  --lumina-color-primary-foreground:      oklch(1 0 0);
+  --lumina-color-primary-soft:            oklch(0.95 0.022 268);
+  --lumina-color-primary-soft-hover:      oklch(0.925 0.035 268);
+  --lumina-color-primary-soft-foreground: oklch(0.475 0.19 266);
+
+  /* Secondary — a quiet grey button */
+  --lumina-color-secondary:            oklch(0.955 0.004 260);
+  --lumina-color-secondary-hover:      oklch(0.93 0.005 260);
+  --lumina-color-secondary-foreground: oklch(0.205 0.008 265);
 
   /* Legacy neutrals (kept for overrides written against 0.1) */
-  --lumina-color-muted:             oklch(0.957 0.006 85);
-  --lumina-color-accent:            oklch(0.937 0.007 85);
-  --lumina-color-accent-foreground: oklch(0.205 0.012 65);
-
-  /* Lumen — the one accent. Fills are bright; always pair with ink. */
-  --lumina-color-lumen:            oklch(0.905 0.17 100);
-  --lumina-color-lumen-hover:      oklch(0.87 0.175 97);
-  --lumina-color-lumen-foreground: oklch(0.205 0.012 65);
-  --lumina-color-lumen-soft:       oklch(0.96 0.075 102);
-  --lumina-color-lumen-strong:     oklch(0.60 0.12 90);  /* lumen as a line on paper, 3:1 */
+  --lumina-color-muted:             oklch(0.958 0.004 260);
+  --lumina-color-accent:            oklch(0.948 0.005 260);
+  --lumina-color-accent-foreground: oklch(0.205 0.008 265);
 
   /* Status */
-  --lumina-color-destructive:            oklch(0.545 0.195 27);
-  --lumina-color-destructive-hover:      oklch(0.495 0.185 27);
-  --lumina-color-destructive-foreground: oklch(0.99 0 0);
-  --lumina-color-destructive-soft:       oklch(0.955 0.022 27);
+  --lumina-color-destructive:            oklch(0.555 0.2 27);
+  --lumina-color-destructive-hover:      oklch(0.505 0.19 27);
+  --lumina-color-destructive-foreground: oklch(1 0 0);
+  --lumina-color-destructive-soft:       oklch(0.958 0.019 27);
   --lumina-color-destructive-text:       oklch(0.50 0.18 27);
 
-  --lumina-color-success:       oklch(0.55 0.13 152);
-  --lumina-color-success-soft:  oklch(0.955 0.035 152);
-  --lumina-color-success-text:  oklch(0.47 0.11 152);
+  --lumina-color-success:       oklch(0.56 0.13 155);
+  --lumina-color-success-soft:  oklch(0.958 0.03 155);
+  --lumina-color-success-text:  oklch(0.47 0.11 155);
 
-  --lumina-color-warning:       oklch(0.62 0.15 55);
-  --lumina-color-warning-soft:  oklch(0.96 0.032 72);
-  --lumina-color-warning-text:  oklch(0.52 0.13 55);
+  --lumina-color-warning:       oklch(0.62 0.15 58);
+  --lumina-color-warning-soft:  oklch(0.962 0.03 78);
+  --lumina-color-warning-text:  oklch(0.51 0.12 58);
 
   /* Focus & overlays */
-  --lumina-color-ring:      oklch(0.205 0.012 65);
-  --lumina-color-ring-halo: oklch(0.905 0.17 100 / 55%);
-  --lumina-color-overlay:   oklch(0.205 0.012 65 / 38%);
+  --lumina-color-ring:      oklch(0.545 0.2 266);
+  --lumina-color-ring-halo: oklch(0.545 0.2 266 / 20%);
+  --lumina-color-overlay:   oklch(0.2 0.01 265 / 32%);
 
-  /* Elevation — tinted with ink, never pure black */
-  --lumina-shadow-xs: 0 1px 1px oklch(0.205 0.012 65 / 5%);
-  --lumina-shadow-sm: 0 1px 2px oklch(0.205 0.012 65 / 6%), 0 1px 1px oklch(0.205 0.012 65 / 4%);
-  --lumina-shadow-md: 0 4px 10px -2px oklch(0.205 0.012 65 / 8%), 0 2px 4px -2px oklch(0.205 0.012 65 / 6%);
-  --lumina-shadow-lg: 0 12px 28px -6px oklch(0.205 0.012 65 / 14%), 0 4px 8px -4px oklch(0.205 0.012 65 / 8%);
-  --lumina-shadow-xl: 0 24px 56px -12px oklch(0.205 0.012 65 / 22%), 0 8px 16px -8px oklch(0.205 0.012 65 / 10%);
+  /* Elevation — soft, diffuse, cool-tinted */
+  --lumina-shadow-xs: 0 1px 2px oklch(0.25 0.02 265 / 6%);
+  --lumina-shadow-sm: 0 1px 2px oklch(0.25 0.02 265 / 5%), 0 2px 6px -1px oklch(0.25 0.02 265 / 7%);
+  --lumina-shadow-md: 0 8px 20px -6px oklch(0.25 0.02 265 / 11%), 0 2px 5px -2px oklch(0.25 0.02 265 / 6%);
+  --lumina-shadow-lg: 0 18px 44px -12px oklch(0.25 0.02 265 / 17%), 0 4px 12px -4px oklch(0.25 0.02 265 / 7%);
+  --lumina-shadow-xl: 0 32px 80px -18px oklch(0.25 0.02 265 / 24%), 0 10px 24px -10px oklch(0.25 0.02 265 / 10%);
 }
 
-/* ── Dark — carbon ────────────────────────────────────────────────
+/* ── Dark ─────────────────────────────────────────────────────────
    Keep this block and the media-query block below identical. */
 .lumina-dark,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --lumina-color-background:      oklch(0.165 0.006 70);
-  --lumina-color-surface:         oklch(0.195 0.007 70);
-  --lumina-color-surface-raised:  oklch(0.225 0.008 70);
-  --lumina-color-surface-sunken:  oklch(0.14 0.005 70);
-  --lumina-color-surface-hover:   oklch(0.26 0.008 70);
+  --lumina-color-background:      oklch(0.155 0.006 265);
+  --lumina-color-surface:         oklch(0.185 0.007 265);
+  --lumina-color-surface-raised:  oklch(0.215 0.008 265);
+  --lumina-color-surface-sunken:  oklch(0.13 0.005 265);
+  --lumina-color-surface-hover:   oklch(0.25 0.009 265);
 
-  --lumina-color-foreground:        oklch(0.955 0.006 85);
-  --lumina-color-foreground-muted:  oklch(0.735 0.010 80);
-  --lumina-color-foreground-subtle: oklch(0.62 0.010 80);
-  --lumina-color-muted-foreground:  oklch(0.735 0.010 80);
+  --lumina-color-foreground:        oklch(0.96 0.003 265);
+  --lumina-color-foreground-muted:  oklch(0.72 0.012 265);
+  --lumina-color-foreground-subtle: oklch(0.62 0.012 265);
+  --lumina-color-muted-foreground:  oklch(0.72 0.012 265);
 
-  --lumina-color-border:        oklch(0.295 0.008 70);
-  --lumina-color-border-strong: oklch(0.52 0.010 75);
-  --lumina-color-input:         oklch(0.52 0.010 75);
+  --lumina-color-border:        oklch(0.275 0.009 265);
+  --lumina-color-border-strong: oklch(0.52 0.014 265);
+  --lumina-color-input:         oklch(0.52 0.014 265);
 
-  --lumina-color-primary:            oklch(0.955 0.006 85);
-  --lumina-color-primary-hover:      oklch(0.86 0.008 85);
-  --lumina-color-primary-foreground: oklch(0.165 0.006 70);
+  --lumina-color-track:         oklch(0.30 0.01 265);
 
-  --lumina-color-secondary:            oklch(0.255 0.008 70);
-  --lumina-color-secondary-hover:      oklch(0.30 0.009 70);
-  --lumina-color-secondary-foreground: oklch(0.955 0.006 85);
+  --lumina-color-primary:                 oklch(0.555 0.195 266);
+  --lumina-color-primary-hover:           oklch(0.515 0.19 266);
+  --lumina-color-primary-foreground:      oklch(1 0 0);
+  --lumina-color-primary-soft:            oklch(0.555 0.195 266 / 18%);
+  --lumina-color-primary-soft-hover:      oklch(0.555 0.195 266 / 26%);
+  --lumina-color-primary-soft-foreground: oklch(0.80 0.1 268);
 
-  --lumina-color-muted:             oklch(0.14 0.005 70);
-  --lumina-color-accent:            oklch(0.26 0.008 70);
-  --lumina-color-accent-foreground: oklch(0.955 0.006 85);
+  --lumina-color-secondary:            oklch(0.255 0.009 265);
+  --lumina-color-secondary-hover:      oklch(0.30 0.01 265);
+  --lumina-color-secondary-foreground: oklch(0.96 0.003 265);
 
-  --lumina-color-lumen:            oklch(0.905 0.17 100);
-  --lumina-color-lumen-hover:      oklch(0.95 0.14 102);
-  --lumina-color-lumen-foreground: oklch(0.205 0.012 65);
-  --lumina-color-lumen-soft:       oklch(0.905 0.17 100 / 14%);
-  --lumina-color-lumen-strong:     oklch(0.905 0.17 100);
+  --lumina-color-muted:             oklch(0.13 0.005 265);
+  --lumina-color-accent:            oklch(0.25 0.009 265);
+  --lumina-color-accent-foreground: oklch(0.96 0.003 265);
 
-  --lumina-color-destructive:            oklch(0.58 0.2 26);
-  --lumina-color-destructive-hover:      oklch(0.63 0.2 26);
-  --lumina-color-destructive-foreground: oklch(0.99 0 0);
+  --lumina-color-destructive:            oklch(0.575 0.2 26);
+  --lumina-color-destructive-hover:      oklch(0.53 0.19 26);
+  --lumina-color-destructive-foreground: oklch(1 0 0);
   --lumina-color-destructive-soft:       oklch(0.64 0.19 26 / 16%);
   --lumina-color-destructive-text:       oklch(0.78 0.12 25);
 
-  --lumina-color-success:       oklch(0.72 0.15 152);
-  --lumina-color-success-soft:  oklch(0.72 0.15 152 / 14%);
-  --lumina-color-success-text:  oklch(0.80 0.12 152);
+  --lumina-color-success:       oklch(0.72 0.15 155);
+  --lumina-color-success-soft:  oklch(0.72 0.15 155 / 14%);
+  --lumina-color-success-text:  oklch(0.80 0.12 155);
 
-  --lumina-color-warning:       oklch(0.78 0.14 65);
-  --lumina-color-warning-soft:  oklch(0.78 0.14 65 / 14%);
-  --lumina-color-warning-text:  oklch(0.83 0.11 70);
+  --lumina-color-warning:       oklch(0.78 0.14 68);
+  --lumina-color-warning-soft:  oklch(0.78 0.14 68 / 14%);
+  --lumina-color-warning-text:  oklch(0.83 0.11 72);
 
-  --lumina-color-ring:      oklch(0.905 0.17 100);
-  --lumina-color-ring-halo: oklch(0.905 0.17 100 / 22%);
-  --lumina-color-overlay:   oklch(0.08 0.004 70 / 66%);
+  --lumina-color-ring:      oklch(0.68 0.16 266);
+  --lumina-color-ring-halo: oklch(0.68 0.16 266 / 32%);
+  --lumina-color-overlay:   oklch(0.05 0.005 265 / 66%);
 
-  --lumina-shadow-xs: 0 1px 1px oklch(0 0 0 / 30%);
-  --lumina-shadow-sm: 0 1px 2px oklch(0 0 0 / 35%), 0 1px 1px oklch(0 0 0 / 25%);
-  --lumina-shadow-md: 0 4px 12px -2px oklch(0 0 0 / 45%), 0 2px 4px -2px oklch(0 0 0 / 30%);
-  --lumina-shadow-lg: 0 14px 32px -6px oklch(0 0 0 / 55%), 0 4px 10px -4px oklch(0 0 0 / 35%);
-  --lumina-shadow-xl: 0 28px 64px -12px oklch(0 0 0 / 65%), 0 10px 20px -8px oklch(0 0 0 / 40%);
+  --lumina-shadow-xs: 0 1px 2px oklch(0 0 0 / 30%);
+  --lumina-shadow-sm: 0 1px 2px oklch(0 0 0 / 30%), 0 2px 6px -1px oklch(0 0 0 / 30%);
+  --lumina-shadow-md: 0 8px 20px -6px oklch(0 0 0 / 50%), 0 2px 5px -2px oklch(0 0 0 / 30%);
+  --lumina-shadow-lg: 0 18px 44px -12px oklch(0 0 0 / 60%), 0 4px 12px -4px oklch(0 0 0 / 35%);
+  --lumina-shadow-xl: 0 32px 80px -18px oklch(0 0 0 / 70%), 0 10px 24px -10px oklch(0 0 0 / 40%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not(.lumina-light) {
     color-scheme: dark;
 
-    --lumina-color-background:      oklch(0.165 0.006 70);
-    --lumina-color-surface:         oklch(0.195 0.007 70);
-    --lumina-color-surface-raised:  oklch(0.225 0.008 70);
-    --lumina-color-surface-sunken:  oklch(0.14 0.005 70);
-    --lumina-color-surface-hover:   oklch(0.26 0.008 70);
+    --lumina-color-background:      oklch(0.155 0.006 265);
+    --lumina-color-surface:         oklch(0.185 0.007 265);
+    --lumina-color-surface-raised:  oklch(0.215 0.008 265);
+    --lumina-color-surface-sunken:  oklch(0.13 0.005 265);
+    --lumina-color-surface-hover:   oklch(0.25 0.009 265);
 
-    --lumina-color-foreground:        oklch(0.955 0.006 85);
-    --lumina-color-foreground-muted:  oklch(0.735 0.010 80);
-    --lumina-color-foreground-subtle: oklch(0.62 0.010 80);
-    --lumina-color-muted-foreground:  oklch(0.735 0.010 80);
+    --lumina-color-foreground:        oklch(0.96 0.003 265);
+    --lumina-color-foreground-muted:  oklch(0.72 0.012 265);
+    --lumina-color-foreground-subtle: oklch(0.62 0.012 265);
+    --lumina-color-muted-foreground:  oklch(0.72 0.012 265);
 
-    --lumina-color-border:        oklch(0.295 0.008 70);
-    --lumina-color-border-strong: oklch(0.52 0.010 75);
-    --lumina-color-input:         oklch(0.52 0.010 75);
+    --lumina-color-border:        oklch(0.275 0.009 265);
+    --lumina-color-border-strong: oklch(0.52 0.014 265);
+    --lumina-color-input:         oklch(0.52 0.014 265);
 
-    --lumina-color-primary:            oklch(0.955 0.006 85);
-    --lumina-color-primary-hover:      oklch(0.86 0.008 85);
-    --lumina-color-primary-foreground: oklch(0.165 0.006 70);
+    --lumina-color-track:         oklch(0.30 0.01 265);
 
-    --lumina-color-secondary:            oklch(0.255 0.008 70);
-    --lumina-color-secondary-hover:      oklch(0.30 0.009 70);
-    --lumina-color-secondary-foreground: oklch(0.955 0.006 85);
+    --lumina-color-primary:                 oklch(0.555 0.195 266);
+    --lumina-color-primary-hover:           oklch(0.515 0.19 266);
+    --lumina-color-primary-foreground:      oklch(1 0 0);
+    --lumina-color-primary-soft:            oklch(0.555 0.195 266 / 18%);
+    --lumina-color-primary-soft-hover:      oklch(0.555 0.195 266 / 26%);
+    --lumina-color-primary-soft-foreground: oklch(0.80 0.1 268);
 
-    --lumina-color-muted:             oklch(0.14 0.005 70);
-    --lumina-color-accent:            oklch(0.26 0.008 70);
-    --lumina-color-accent-foreground: oklch(0.955 0.006 85);
+    --lumina-color-secondary:            oklch(0.255 0.009 265);
+    --lumina-color-secondary-hover:      oklch(0.30 0.01 265);
+    --lumina-color-secondary-foreground: oklch(0.96 0.003 265);
 
-    --lumina-color-lumen:            oklch(0.905 0.17 100);
-    --lumina-color-lumen-hover:      oklch(0.95 0.14 102);
-    --lumina-color-lumen-foreground: oklch(0.205 0.012 65);
-    --lumina-color-lumen-soft:       oklch(0.905 0.17 100 / 14%);
-    --lumina-color-lumen-strong:     oklch(0.905 0.17 100);
+    --lumina-color-muted:             oklch(0.13 0.005 265);
+    --lumina-color-accent:            oklch(0.25 0.009 265);
+    --lumina-color-accent-foreground: oklch(0.96 0.003 265);
 
-    --lumina-color-destructive:            oklch(0.58 0.2 26);
-    --lumina-color-destructive-hover:      oklch(0.63 0.2 26);
-    --lumina-color-destructive-foreground: oklch(0.99 0 0);
+    --lumina-color-destructive:            oklch(0.575 0.2 26);
+    --lumina-color-destructive-hover:      oklch(0.53 0.19 26);
+    --lumina-color-destructive-foreground: oklch(1 0 0);
     --lumina-color-destructive-soft:       oklch(0.64 0.19 26 / 16%);
     --lumina-color-destructive-text:       oklch(0.78 0.12 25);
 
-    --lumina-color-success:       oklch(0.72 0.15 152);
-    --lumina-color-success-soft:  oklch(0.72 0.15 152 / 14%);
-    --lumina-color-success-text:  oklch(0.80 0.12 152);
+    --lumina-color-success:       oklch(0.72 0.15 155);
+    --lumina-color-success-soft:  oklch(0.72 0.15 155 / 14%);
+    --lumina-color-success-text:  oklch(0.80 0.12 155);
 
-    --lumina-color-warning:       oklch(0.78 0.14 65);
-    --lumina-color-warning-soft:  oklch(0.78 0.14 65 / 14%);
-    --lumina-color-warning-text:  oklch(0.83 0.11 70);
+    --lumina-color-warning:       oklch(0.78 0.14 68);
+    --lumina-color-warning-soft:  oklch(0.78 0.14 68 / 14%);
+    --lumina-color-warning-text:  oklch(0.83 0.11 72);
 
-    --lumina-color-ring:      oklch(0.905 0.17 100);
-    --lumina-color-ring-halo: oklch(0.905 0.17 100 / 22%);
-    --lumina-color-overlay:   oklch(0.08 0.004 70 / 66%);
+    --lumina-color-ring:      oklch(0.68 0.16 266);
+    --lumina-color-ring-halo: oklch(0.68 0.16 266 / 32%);
+    --lumina-color-overlay:   oklch(0.05 0.005 265 / 66%);
 
-    --lumina-shadow-xs: 0 1px 1px oklch(0 0 0 / 30%);
-    --lumina-shadow-sm: 0 1px 2px oklch(0 0 0 / 35%), 0 1px 1px oklch(0 0 0 / 25%);
-    --lumina-shadow-md: 0 4px 12px -2px oklch(0 0 0 / 45%), 0 2px 4px -2px oklch(0 0 0 / 30%);
-    --lumina-shadow-lg: 0 14px 32px -6px oklch(0 0 0 / 55%), 0 4px 10px -4px oklch(0 0 0 / 35%);
-    --lumina-shadow-xl: 0 28px 64px -12px oklch(0 0 0 / 65%), 0 10px 20px -8px oklch(0 0 0 / 40%);
+    --lumina-shadow-xs: 0 1px 2px oklch(0 0 0 / 30%);
+    --lumina-shadow-sm: 0 1px 2px oklch(0 0 0 / 30%), 0 2px 6px -1px oklch(0 0 0 / 30%);
+    --lumina-shadow-md: 0 8px 20px -6px oklch(0 0 0 / 50%), 0 2px 5px -2px oklch(0 0 0 / 30%);
+    --lumina-shadow-lg: 0 18px 44px -12px oklch(0 0 0 / 60%), 0 4px 12px -4px oklch(0 0 0 / 35%);
+    --lumina-shadow-xl: 0 32px 80px -18px oklch(0 0 0 / 70%), 0 10px 24px -10px oklch(0 0 0 / 40%);
   }
 }

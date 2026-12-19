@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn'
 
 export type BadgeVariant =
   | 'default'
-  | 'lumen'
+  | 'soft'
   | 'secondary'
   | 'destructive'
   | 'outline'

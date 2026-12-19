@@ -7,7 +7,7 @@ import { cn } from '../../lib/cn'
 
 // Geometry mirrors switch.css: track 2.5rem, thumb 1.125rem, inset 0.1875rem.
 const SWITCH_THUMB_OFF = '0.1875rem'
-const SWITCH_THUMB_ON = '1.1875rem'
+const SWITCH_THUMB_ON = '1.4375rem'
 
 export interface SwitchProps
   extends React.ComponentPropsWithoutRef<typeof RadixSwitch.Root> {}

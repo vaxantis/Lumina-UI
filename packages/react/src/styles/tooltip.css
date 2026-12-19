@@ -3,7 +3,7 @@
   z-index: var(--lumina-z-tooltip);
   max-width: 18rem;
   padding: var(--lumina-space-1-5) var(--lumina-space-2);
-  border-radius: var(--lumina-radius-md);
+  border-radius: var(--lumina-radius-sm);
   background-color: var(--lumina-color-foreground);
   color: var(--lumina-color-background);
   font-family: var(--lumina-font-sans);

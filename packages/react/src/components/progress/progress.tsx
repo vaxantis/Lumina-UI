@@ -5,7 +5,7 @@ import * as RadixProgress from '@radix-ui/react-progress'
 import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '../../lib/cn'
 
-export type ProgressVariant = 'default' | 'lumen' | 'success' | 'warning' | 'destructive'
+export type ProgressVariant = 'default' | 'success' | 'warning' | 'destructive'
 
 export interface ProgressProps
   extends React.ComponentPropsWithoutRef<typeof RadixProgress.Root> {

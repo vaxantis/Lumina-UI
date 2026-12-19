@@ -5,7 +5,7 @@ import { Slot } from '@radix-ui/react-slot'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
 import { clsx } from 'clsx'
 
-export type ButtonVariant = 'default' | 'accent' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
+export type ButtonVariant = 'default' | 'soft' | 'secondary' | 'destructive' | 'outline' | 'ghost' | 'link'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
    Site-wide styles: fonts, selection, and Nextra's docs chrome
-   re-drawn with Lumina tokens (ink + lumen, no blue).
+   re-drawn with Lumina tokens: cool neutrals and one blue.
    ───────────────────────────────────────────────────────────── */
 
 *,
@@ -20,10 +20,8 @@ html body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* A real highlighter */
 ::selection {
-  background-color: var(--lumina-color-lumen);
-  color: var(--lumina-color-lumen-foreground);
+  background-color: color-mix(in oklch, var(--lumina-color-primary) 26%, transparent);
 }
 
 html body,
@@ -54,16 +52,16 @@ html[class~='dark'] .nextra-nav-container-blur {
   box-shadow: inset 0 -1px 0 var(--lumina-color-border) !important;
 }
 
-/* ── Nextra: the primary hue, replaced ───────────────── */
+/* ── Nextra: the primary hue, mapped to Lumina's blue ── */
 html .nx-text-primary-600,
 html[class~='dark'] .nx-text-primary-600,
 html .hover\:nx-text-primary-600:hover {
-  color: var(--lumina-color-foreground) !important;
+  color: var(--lumina-color-primary-soft-foreground) !important;
 }
 
 html .nx-text-primary-800,
 html[class~='dark'] .dark\:nx-text-primary-600 {
-  color: var(--lumina-color-foreground) !important;
+  color: var(--lumina-color-primary-soft-foreground) !important;
 }
 
 html .nx-bg-primary-100 {
@@ -71,7 +69,7 @@ html .nx-bg-primary-100 {
 }
 
 html .nx-bg-primary-50 {
-  background-color: var(--lumina-color-lumen-soft) !important;
+  background-color: var(--lumina-color-primary-soft) !important;
 }
 
 html .nx-bg-primary-500\/10 {
@@ -106,53 +104,53 @@ html[class~='dark'] .dark\:nx-shadow-\[0_-12px_16px_\#111\] {
   box-shadow: 0 -12px 16px var(--lumina-color-background) !important;
 }
 
-/* Headings: ink, not slate */
+/* Headings: foreground, not slate */
 html .nx-text-slate-900,
 html[class~='dark'] .dark\:nx-text-slate-100 {
   color: var(--lumina-color-foreground) !important;
 }
 
 html .nx-border-primary-500 {
-  border-color: var(--lumina-color-lumen-strong) !important;
+  border-color: var(--lumina-color-primary) !important;
 }
 
-/* Active sidebar entry: ink text, a lit edge */
+/* Sidebar: soft rows, the active one tinted blue */
+.nextra-sidebar-container li > a {
+  border-radius: var(--lumina-radius-md) !important;
+}
+
 .nextra-sidebar-container li.active > a {
-  position: relative;
   font-weight: 600;
-  color: var(--lumina-color-foreground) !important;
-  background-color: var(--lumina-color-surface-hover) !important;
-}
-
-.nextra-sidebar-container li.active > a::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 3px;
-  border-radius: 3px;
-  background-color: var(--lumina-color-lumen);
+  color: var(--lumina-color-primary-soft-foreground) !important;
+  background-color: var(--lumina-color-primary-soft) !important;
 }
 
 .nextra-sidebar-container li > a:not(.active) {
   color: var(--lumina-color-foreground-muted);
 }
 
-/* ── Nextra: content ─────────────────────────────────── */
-.nextra-content h1,
-article h1 {
-  font-family: var(--font-serif), ui-serif, Georgia, serif !important;
-  font-weight: 400 !important;
-  font-size: 3rem !important;
-  line-height: 1.05 !important;
-  letter-spacing: -0.02em !important;
+.nextra-sidebar-container li > a:not(.active):hover {
+  color: var(--lumina-color-foreground);
+  background-color: var(--lumina-color-surface-hover) !important;
 }
 
-.nextra-content h2,
-article h2 {
-  letter-spacing: -0.02em;
+/* ── Nextra: content ─────────────────────────────────── */
+.nextra-content h1 {
+  font-weight: 700 !important;
+  font-size: 2.75rem !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.nextra-content h2 {
+  font-weight: 650 !important;
+  letter-spacing: -0.03em;
   border-color: var(--lumina-color-border) !important;
+}
+
+.nextra-content h3 {
+  font-weight: 650 !important;
+  letter-spacing: -0.02em;
 }
 
 .nextra-content p,
@@ -160,47 +158,42 @@ article h2 {
   color: color-mix(in oklch, var(--lumina-color-foreground) 88%, var(--lumina-color-background));
 }
 
-/* Links in prose: ink with a highlighter underline that fills on hover */
-article a.nx-text-primary-600,
+/* Links in prose: the accent blue, with an underline that firms up on hover */
 .nextra-content a.nx-text-primary-600 {
-  color: var(--lumina-color-foreground) !important;
-  text-decoration: none !important;
-  background-image: linear-gradient(var(--lumina-color-lumen), var(--lumina-color-lumen));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 0.28em;
-  transition: background-size 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--lumina-color-primary-soft-foreground) !important;
+  text-decoration-line: underline !important;
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 120ms ease;
 }
 
-article a.nx-text-primary-600:hover,
 .nextra-content a.nx-text-primary-600:hover {
-  background-size: 100% 100%;
-  color: var(--lumina-color-lumen-foreground) !important;
+  text-decoration-color: currentColor !important;
 }
 
 /* Inline code */
-.nextra-content :not(pre) > code,
-article :not(pre) > code {
+.nextra-content :not(pre) > code {
   border: 1px solid var(--lumina-color-border) !important;
   background-color: var(--lumina-color-surface-sunken) !important;
   color: var(--lumina-color-foreground) !important;
-  border-radius: var(--lumina-radius-sm) !important;
+  border-radius: var(--lumina-radius-xs) !important;
   font-size: 0.85em !important;
 }
 
 /* Code blocks */
-.nextra-code-block pre,
-article pre {
+.nextra-code-block pre {
   border: 1px solid var(--lumina-color-border);
   border-radius: var(--lumina-radius-xl) !important;
   background-color: var(--lumina-color-surface) !important;
+  box-shadow: var(--lumina-shadow-xs);
 }
 
 /* Callouts */
 .nextra-callout {
-  border-radius: var(--lumina-radius-lg) !important;
-  border-color: var(--lumina-color-border) !important;
-  background-color: var(--lumina-color-lumen-soft) !important;
+  border-radius: var(--lumina-radius-xl) !important;
+  border-color: color-mix(in oklch, var(--lumina-color-primary) 22%, transparent) !important;
+  background-color: var(--lumina-color-primary-soft) !important;
   color: var(--lumina-color-foreground) !important;
 }
 
@@ -209,21 +202,27 @@ article pre {
   color: var(--lumina-color-foreground-muted);
 }
 
-.nextra-toc a.nx-font-semibold,
-.nextra-toc a[aria-current='true'] {
+.nextra-toc a.nx-font-semibold {
   color: var(--lumina-color-foreground) !important;
+}
+
+/* Only the section in view is blue */
+.nextra-toc a.nx-text-primary-600,
+.nextra-toc a[aria-current='true'] {
+  color: var(--lumina-color-primary-soft-foreground) !important;
 }
 
 /* Search */
 .nextra-search input {
-  background-color: var(--lumina-color-surface-sunken) !important;
+  background-color: var(--lumina-color-surface) !important;
   border: 1px solid var(--lumina-color-border);
+  border-radius: var(--lumina-radius-md) !important;
 }
 
 .nextra-search input:focus {
   outline: none;
   border-color: var(--lumina-color-ring);
-  box-shadow: 0 0 0 3px var(--lumina-color-ring-halo) !important;
+  box-shadow: 0 0 0 var(--lumina-focus-halo) var(--lumina-color-ring-halo) !important;
 }
 
 /* Footer */
@@ -236,8 +235,8 @@ html[class~='dark'] footer {
 .nextra-nav-container a:focus-visible,
 .nextra-sidebar-container a:focus-visible,
 .nextra-toc a:focus-visible,
-article a:focus-visible,
-button:focus-visible {
+.nextra-content a:focus-visible,
+:is(.nextra-nav-container, .nextra-sidebar-container, .nextra-content) button:not([class*='lumina-']):focus-visible {
   outline: 2px solid var(--lumina-color-ring);
   outline-offset: 2px;
   box-shadow: none !important;

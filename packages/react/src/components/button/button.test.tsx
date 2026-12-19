@@ -15,9 +15,9 @@ describe('Button', () => {
     expect(btn).toHaveClass('lumina-button--destructive')
   })
 
-  it('supports the accent variant', () => {
-    render(<Button variant="accent">Go</Button>)
-    expect(screen.getByRole('button')).toHaveClass('lumina-button--accent')
+  it('supports the soft variant', () => {
+    render(<Button variant="soft">Go</Button>)
+    expect(screen.getByRole('button')).toHaveClass('lumina-button--soft')
   })
 
   it('applies size class', () => {

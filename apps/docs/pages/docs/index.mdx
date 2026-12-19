@@ -6,16 +6,16 @@ import { Callout } from 'nextra/components'
 
 # Lumina UI
 
-**Quiet, accessible React components — drawn in ink, lit with intent.**
+**Calm, accessible React components — soft surfaces, one clear accent.**
 
 Lumina UI is a component library built on [Radix UI](https://www.radix-ui.com/) primitives and [Framer Motion](https://www.framer.com/motion/). Behaviour and accessibility come from Radix; motion comes from Framer; every visual decision is a CSS custom property you can override.
 
-## Ink & Lumen
+## Design language
 
-The design language has one rule: **colour means state.**
+The look is calm on purpose, and colour is reserved for meaning.
 
-- **Ink for structure.** Text, edges and primary actions are drawn in a single warm ink on paper (or paper on carbon in dark mode). No gradients, no glows, no second brand colour.
-- **Lumen for state.** One highlighter accent marks whatever is *on*, *checked*, *selected* or *focused* — a switch that's on, a checked box, the field you're typing in. When it appears, it is telling you something.
+- **Soft surfaces.** White cards float on a quiet, cool-grey canvas. Generous radii and diffuse shadows give depth without drawing lines everywhere.
+- **One accent, used with intent.** A single clear blue marks the primary action and whatever is *on*, *checked*, *selected* or *focused*: a switch that's on, a checked box, the field you're typing in. Everything else stays neutral.
 - **Accessible by construction.** Text meets 4.5:1, control edges meet 3:1, focus is always visible, and every component has `forced-colors` and `prefers-reduced-motion` styles.
 
 <Callout>
@@ -43,7 +43,7 @@ Use components:
 import { Button } from '@lumina-ui/react'
 
 export default function Page() {
-  return <Button variant="accent">Click me</Button>
+  return <Button>Click me</Button>
 }
 ```
 

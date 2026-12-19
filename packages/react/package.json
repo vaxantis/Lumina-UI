@@ -1,7 +1,7 @@
 {
   "name": "@lumina-ui/react",
   "version": "0.1.0",
-  "description": "Accessible React components with a quiet ink-and-highlighter design system and Framer Motion animations",
+  "description": "Calm, accessible React components with soft surfaces, one clear accent and Framer Motion animations",
   "license": "MIT",
   "type": "module",
   "exports": {

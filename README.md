@@ -2,22 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png" />
-  <img src=".github/assets/hero-light.png" alt="Lumina UI: quiet components, lit with intent. The landing page, showing a live workspace-settings panel built from Lumina components." width="100%" />
+  <img src=".github/assets/hero-light.png" alt="The Lumina UI landing page: live switches, checkboxes, a slider and an Invite a teammate card on a dotted canvas, beside the Lumina UI wordmark." width="100%" />
 </picture>
 
 <br/><br/>
 
 <h1>Lumina UI</h1>
 
-<p><strong>Quiet components, lit with intent.</strong></p>
+<p><strong>Calm, accessible React components. Soft surfaces, one clear accent.</strong></p>
 
 <p>
-  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/packages/react/package.json"><img src="https://img.shields.io/badge/version-0.1.0-1b1611?style=flat-square&labelColor=1b1611&color=fae141" alt="Version 0.1.0" /></a>
-  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b1611?style=flat-square&labelColor=1b1611&color=fae141" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/TypeScript-5.6-1b1611?style=flat-square&logo=typescript&logoColor=white&labelColor=1b1611&color=f3f1ec" alt="TypeScript 5.6" />
-  <img src="https://img.shields.io/badge/React-18-1b1611?style=flat-square&logo=react&logoColor=white&labelColor=1b1611&color=f3f1ec" alt="React 18" />
-  <img src="https://img.shields.io/badge/Radix_UI-primitives-1b1611?style=flat-square&labelColor=1b1611&color=f3f1ec" alt="Radix UI primitives" />
-  <img src="https://img.shields.io/badge/contrast-WCAG_AA-1b1611?style=flat-square&labelColor=1b1611&color=fae141" alt="Contrast: WCAG AA" />
+  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/packages/react/package.json"><img src="https://img.shields.io/badge/version-0.1.0-16181c?style=flat-square&labelColor=16181c&color=3963e2" alt="Version 0.1.0" /></a>
+  <a href="https://github.com/vaxantis/Lumina-UI/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-16181c?style=flat-square&labelColor=16181c&color=3963e2" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/TypeScript-5.6-16181c?style=flat-square&logo=typescript&logoColor=white&labelColor=16181c&color=eef0f3" alt="TypeScript 5.6" />
+  <img src="https://img.shields.io/badge/React-18-16181c?style=flat-square&logo=react&logoColor=white&labelColor=16181c&color=eef0f3" alt="React 18" />
+  <img src="https://img.shields.io/badge/Radix_UI-primitives-16181c?style=flat-square&labelColor=16181c&color=eef0f3" alt="Radix UI primitives" />
+  <img src="https://img.shields.io/badge/contrast-WCAG_AA-16181c?style=flat-square&labelColor=16181c&color=3963e2" alt="Contrast: WCAG AA" />
 </p>
 
 <p>
@@ -34,7 +34,7 @@
 
 Lumina UI is an accessible React component library built on Radix UI primitives, with a small amount of Framer Motion where movement explains something. Every visual decision is a CSS custom property, and a CLI copies component source straight into your project.
 
-The design language is called **Ink & Lumen**. Structure is drawn in warm paper and ink neutrals. A single highlighter yellow, the *lumen*, is reserved for state: a checked box, an active switch, the selected tab, the focus halo. If something is lit, it means something. There are no gradients and no glows.
+The look is calm on purpose. White cards float on a quiet, cool-grey canvas, with generous radii and soft, diffuse shadows. One clear blue is reserved for what matters: the primary action, a checked box, a switch that's on, the selected tab, the field you're typing in. Everything else stays neutral, so when colour appears it means something.
 
 ## Table of contents
 
@@ -55,7 +55,8 @@ The design language is called **Ink & Lumen**. Structure is drawn in warm paper 
 
 | | |
 |---|---|
-| **One accent, used for meaning** | The lumen marks state, never decoration. Interfaces stay calm, and what is on reads at a glance. |
+| **One accent, used with intent** | Blue marks the primary action and state, never decoration. Interfaces stay calm, and what is on reads at a glance. |
+| **Soft surfaces** | White cards on a grey canvas, generous radii and diffuse shadows give depth without hairlines everywhere. |
 | **Contrast you don't have to check** | Body text meets 4.5:1 and control edges meet 3:1 against their surface, in light and dark. The token values were validated, not eyeballed. |
 | **Accessible by construction** | WAI-ARIA behaviour from Radix UI. Every control has a visible `:focus-visible` state, plus `forced-colors` and `prefers-reduced-motion` handling. |
 | **Motion with a job** | A spring on the switch thumb, a sliding tab indicator, a short rise on dialogs. All of it turns off under reduced motion. |
@@ -77,30 +78,30 @@ The design language is called **Ink & Lumen**. Structure is drawn in warm paper 
 
 | Component | Notes |
 |---|---|
-| `Button` | Seven variants: `default` (ink), `accent` (lumen), `secondary`, `outline`, `ghost`, `destructive` and `link`. Three sizes, a `loading` state, `asChild`, and a short press animation. |
-| `Input` | The focus state is an ink edge plus a highlighter halo. `aria-invalid` turns the edge and halo red. Three sizes. |
+| `Button` | Seven variants: `default` (solid blue), `soft` (blue tint), `secondary`, `outline`, `ghost`, `destructive` and `link`. Three sizes, a `loading` state, `asChild`, and a short press animation. |
+| `Input` | Focus draws a blue edge wrapped in a soft halo. `aria-invalid` turns the edge and halo red. Three sizes. |
 | `Textarea` | Same field styling, resizable vertically. |
 | `Label` | Pairs with any control and dims when its checkbox or switch is disabled. |
-| `Checkbox` | Lumen fill when checked, an indeterminate state, an animated check, and an enlarged hit area. |
-| `Switch` | Lights the track when on. The thumb travels on a spring. |
+| `Checkbox` | Blue fill and a white check when checked, an indeterminate state, an animated check, and an enlarged hit area. |
+| `Switch` | The track fills blue when on; a white thumb travels on a spring. The off state keeps a 3:1 edge. |
 | `Select` | Matches the input trigger. The popover sits on a raised surface with groups, labels and a check on the selected item. |
 
 ### Layout & display
 
 | Component | Notes |
 |---|---|
-| `Card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`. A hairline and a whisper of shadow. |
-| `Badge` | Seven variants: `default`, `secondary`, `outline`, `lumen`, `success`, `warning` and `destructive`, with an optional status dot. |
+| `Card` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`. White, with a hairline, a soft shadow and a 1.25rem radius. |
+| `Badge` | Rounded labels in seven variants: `default`, `soft`, `secondary`, `outline`, `success`, `warning` and `destructive`, with an optional status dot. |
 | `Avatar` | Image with an initials fallback, five sizes (`xs`–`xl`). |
 | `Separator` | Horizontal or vertical hairline. |
-| `Progress` | Five variants: `default`, `lumen`, `success`, `warning` and `destructive`. Omit `value` for an indeterminate sweep. |
+| `Progress` | Four variants: `default` (blue), `success`, `warning` and `destructive`. Omit `value` for an indeterminate sweep. |
 
 ### Overlay & navigation
 
 | Component | Notes |
 |---|---|
 | `Dialog` | Modal with a softened backdrop and a short rise on open. Animates out on close. |
-| `Tooltip` | Inverted ink chip with an optional `kbd` hint and a configurable delay. |
+| `Tooltip` | A small inverted label with an optional `kbd` hint and a configurable delay. |
 | `Accordion` | Single or multiple. The plus icon becomes a minus when open. |
 | `Tabs` | `segmented` (default) or `underline`. The indicator slides between triggers. |
 
@@ -167,14 +168,14 @@ import { Button } from '@lumina-ui/react'
 export default function Page() {
   return (
     <>
-      <Button variant="accent">Save changes</Button>
-      <Button variant="outline">Cancel</Button>
+      <Button variant="ghost">Cancel</Button>
+      <Button>Send invite</Button>
     </>
   )
 }
 ```
 
-Use the `accent` variant once per view, for the action that matters most. The default ink button carries everything else.
+The default blue button is the primary action: keep it to one per view. Use `soft`, `outline` or `ghost` for everything around it.
 
 ### More examples
 
@@ -305,8 +306,8 @@ export function NotificationForm() {
 ```tsx
 import { Progress } from '@lumina-ui/react'
 
-<Progress value={64} />                 {/* ink fill */}
-<Progress value={64} variant="lumen" /> {/* highlighter fill */}
+<Progress value={64} />                   {/* blue fill */}
+<Progress value={96} variant="success" /> {/* status colours */}
 <Progress />                            {/* no value: indeterminate sweep */}
 ```
 
@@ -349,37 +350,42 @@ Every colour, size and timing is a `--lumina-*` custom property. Override them o
 ```css
 :root {
   /* Surfaces & text */
-  --lumina-color-background:       oklch(0.982 0.005 85);   /* paper */
-  --lumina-color-surface:          oklch(0.997 0.002 85);
-  --lumina-color-foreground:       oklch(0.205 0.012 65);   /* ink */
-  --lumina-color-foreground-muted: oklch(0.475 0.012 70);
-  --lumina-color-border:           oklch(0.905 0.007 80);   /* hairlines */
-  --lumina-color-border-strong:    oklch(0.64 0.010 75);    /* control edges, 3:1 */
+  --lumina-color-background:       oklch(0.979 0.003 260);  /* grey canvas */
+  --lumina-color-surface:          oklch(1 0 0);            /* white cards */
+  --lumina-color-foreground:       oklch(0.205 0.008 265);
+  --lumina-color-foreground-muted: oklch(0.49 0.012 265);
+  --lumina-color-border:           oklch(0.918 0.005 260);  /* hairlines */
+  --lumina-color-border-strong:    oklch(0.645 0.012 262);  /* control edges, 3:1 */
 
   /* The one accent */
-  --lumina-color-lumen:            oklch(0.905 0.17 100);   /* highlighter */
-  --lumina-color-lumen-foreground: oklch(0.205 0.012 65);
+  --lumina-color-primary:            oklch(0.545 0.2 266);  /* #3963e2 */
+  --lumina-color-primary-foreground: oklch(1 0 0);
+  --lumina-color-primary-soft:       oklch(0.95 0.022 268); /* tints */
 
   /* Focus */
-  --lumina-color-ring:             var(--lumina-color-foreground);
+  --lumina-color-ring:             var(--lumina-color-primary);
+  --lumina-color-ring-halo:        oklch(0.545 0.2 266 / 20%);
 
   /* Shape, type, motion */
-  --lumina-radius-md:              0.375rem;
-  --lumina-control-height-md:      2.25rem;
-  --lumina-font-sans:              ui-sans-serif, system-ui, sans-serif;
+  --lumina-radius-md:              0.625rem;   /* controls */
+  --lumina-radius-2xl:             1.25rem;    /* cards, dialogs */
+  --lumina-control-height-md:      2.5rem;
+  --lumina-font-sans:              "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
   --lumina-duration-normal:        200ms;
   --lumina-easing-default:         cubic-bezier(0.2, 0, 0, 1);
 }
 ```
 
-To swap the highlighter for another hue, change the lumen family together. Keep it light so ink text stays readable on it.
+To use another accent, change the primary family together. Keep it dark enough for white text at 4.5:1, or set `--lumina-color-primary-foreground` to a dark colour for a light accent.
 
 ```css
 :root {
-  --lumina-color-lumen:       oklch(0.88 0.13 165);  /* mint */
-  --lumina-color-lumen-hover: oklch(0.84 0.14 165);
-  --lumina-color-lumen-soft:  oklch(0.95 0.05 165);
-  --lumina-color-ring-halo:   oklch(0.88 0.13 165 / 55%);
+  --lumina-color-primary:                 oklch(0.53 0.21 293);  /* violet */
+  --lumina-color-primary-hover:           oklch(0.48 0.2 293);
+  --lumina-color-primary-soft:            oklch(0.95 0.025 293);
+  --lumina-color-primary-soft-foreground: oklch(0.47 0.2 293);
+  --lumina-color-ring:                    oklch(0.53 0.21 293);
+  --lumina-color-ring-halo:               oklch(0.53 0.21 293 / 20%);
 }
 ```
 
@@ -396,7 +402,7 @@ Lumina-UI/
 │       ├── pages/
 │       │   ├── index.tsx        # Landing page and live component catalogue (/)
 │       │   └── docs/            # MDX documentation (/docs)
-│       ├── components/landing/  # Hero panel, specimens, token swatches
+│       ├── components/landing/  # Hero stage, specimens, token swatches
 │       └── styles/              # Landing CSS module and Nextra theme overrides
 ├── packages/
 │   ├── react/                   # @lumina-ui/react, the component library
@@ -473,7 +479,7 @@ components/
     └── index.ts         # Re-exports
 ```
 
-Its stylesheet goes in `packages/react/src/styles/<name>.css`. Use tokens rather than raw values, keep the lumen for state, and include `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
+Its stylesheet goes in `packages/react/src/styles/<name>.css`. Use tokens rather than raw values, keep the accent for actions and state, and include `:focus-visible`, `forced-colors` and `prefers-reduced-motion` rules.
 
 ### 4. Open a pull request
 

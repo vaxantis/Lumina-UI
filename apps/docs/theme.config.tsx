@@ -12,8 +12,8 @@ const config: DocsThemeConfig = {
   },
   docsRepositoryBase: `${REPO}/tree/main/apps/docs`,
   // Nextra derives its accent from these; site.css replaces most uses with Lumina tokens.
-  primaryHue: 55,
-  primarySaturation: 20,
+  primaryHue: 225,
+  primarySaturation: 74,
   nextThemes: {
     defaultTheme: 'system',
     storageKey: 'theme',
@@ -49,7 +49,7 @@ const config: DocsThemeConfig = {
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta
         name="description"
-        content="Quiet, accessible React components drawn in ink and lit by a single accent."
+        content="Calm, accessible React components with soft surfaces and one clear accent."
       />
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     </>

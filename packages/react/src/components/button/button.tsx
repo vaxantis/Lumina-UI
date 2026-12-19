@@ -7,7 +7,7 @@ import { cn } from '../../lib/cn'
 
 export type ButtonVariant =
   | 'default'
-  | 'accent'
+  | 'soft'
   | 'secondary'
   | 'destructive'
   | 'outline'
