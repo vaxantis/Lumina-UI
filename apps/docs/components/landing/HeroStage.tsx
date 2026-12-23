@@ -10,23 +10,43 @@ function InviteCard() {
   const [email, setEmail] = React.useState('')
   const [state, setState] = React.useState<InviteState>('idle')
   const [error, setError] = React.useState(false)
+  const timers = React.useRef<number[]>([])
   const id = React.useId()
+
+  const clearTimers = React.useCallback(() => {
+    timers.current.forEach(t => window.clearTimeout(t))
+    timers.current = []
+  }, [])
+
+  React.useEffect(() => clearTimers, [clearTimers])
 
   function send(event: React.FormEvent) {
     event.preventDefault()
+    if (state !== 'idle') return
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError(true)
       return
     }
     setError(false)
     setState('sending')
-    window.setTimeout(() => {
-      setState('sent')
+    timers.current.push(
       window.setTimeout(() => {
-        setState('idle')
-        setEmail('')
-      }, 2200)
-    }, 900)
+        setState('sent')
+        timers.current.push(
+          window.setTimeout(() => {
+            setState('idle')
+            setEmail('')
+          }, 2200),
+        )
+      }, 900),
+    )
+  }
+
+  function cancel() {
+    clearTimers()
+    setEmail('')
+    setError(false)
+    setState('idle')
   }
 
   return (
@@ -60,15 +80,7 @@ function InviteCard() {
         </p>
       )}
       <div className={s.inviteActions}>
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() => {
-            setEmail('')
-            setError(false)
-            setState('idle')
-          }}
-        >
+        <Button type="button" variant="ghost" onClick={cancel}>
           Cancel
         </Button>
         <Button type="submit" loading={state === 'sending'}>
@@ -134,11 +146,12 @@ function MenuSketch() {
 export function HeroStage() {
   return (
     <div className={s.stage}>
+      {/* First in the DOM so the page heading precedes the card's h2; the grid places it at the bottom */}
+      <h1 className={s.wordmark}>Lumina UI</h1>
       <span className={s.stageYear}>v0.1</span>
       <Controls />
       <InviteCard />
       <MenuSketch />
-      <h1 className={s.wordmark}>Lumina UI</h1>
     </div>
   )
 }

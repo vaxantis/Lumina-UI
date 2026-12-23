@@ -59,7 +59,7 @@ The look is calm on purpose. White cards float on a quiet, cool-grey canvas, wit
 | **Soft surfaces** | White cards on a grey canvas, generous radii and diffuse shadows give depth without hairlines everywhere. |
 | **Contrast you don't have to check** | Body text meets 4.5:1 and control edges meet 3:1 against their surface, in light and dark. The token values were validated, not eyeballed. |
 | **Accessible by construction** | WAI-ARIA behaviour from Radix UI. Every control has a visible `:focus-visible` state, plus `forced-colors` and `prefers-reduced-motion` handling. |
-| **Motion with a job** | A spring on the switch thumb, a sliding tab indicator, a short rise on dialogs. All of it turns off under reduced motion. |
+| **Motion with a job** | A spring on the switch thumb, a sliding tab indicator, a short rise on dialogs. Under reduced motion, movement turns off or becomes a quick fade. |
 | **Theme-able to the bone** | Colours in `oklch()`, plus radius, type, spacing, control heights, durations and easings, all as `--lumina-*` tokens. |
 | **Light, dark, or automatic** | Follows the OS by default. Force a theme on any subtree with a class or `data-theme`, with no flash on load. |
 | **Own the code** | `npx lumina-ui add button` writes the component source into your repo. |
@@ -112,18 +112,18 @@ The look is calm on purpose. White cards float on a quiet, cool-grey canvas, wit
 Requires Node ≥ 18.
 
 ```bash
-pnpm add @lumina-ui/react framer-motion
+pnpm add @lumina-ui/react
 ```
 
 ```bash
-npm install @lumina-ui/react framer-motion
+npm install @lumina-ui/react
 ```
 
 ```bash
-yarn add @lumina-ui/react framer-motion
+yarn add @lumina-ui/react
 ```
 
-> `framer-motion` is a peer dependency, so install it alongside the package.
+> Framer Motion and the Radix primitives install with the package. `react` and `react-dom` (18) are peer dependencies.
 
 ---
 
@@ -308,7 +308,7 @@ import { Progress } from '@lumina-ui/react'
 
 <Progress value={64} />                   {/* blue fill */}
 <Progress value={96} variant="success" /> {/* status colours */}
-<Progress />                            {/* no value: indeterminate sweep */}
+<Progress />                              {/* no value: indeterminate sweep */}
 ```
 
 </details>
@@ -325,7 +325,7 @@ The `lumina-ui` CLI copies component source into your project, so there's no bla
 npx lumina-ui init
 ```
 
-This writes `lumina-tokens.css` (the same tokens the package ships) into your styles folder. Import it once and override what you like.
+This writes two files into your styles folder: `lumina-tokens.css` (the same tokens the package ships) and `lumina-components.css` (the styles the CLI's components use). Import both once, tokens first, and override any token you like.
 
 ### Add a component
 
@@ -411,7 +411,7 @@ Lumina-UI/
 │   │   │   ├── styles/          # tokens.css, base.css and one stylesheet per component
 │   │   │   └── index.ts         # Public API
 │   │   └── tsup.config.ts       # ESM + CJS + styles.css + .d.ts
-│   └── cli/                     # lumina-ui CLI (init, add)
+│   └── cli/                     # lumina-ui CLI (init, add, list)
 │       ├── src/
 │       └── templates/           # Component source templates
 ├── turbo.json
@@ -460,7 +460,7 @@ pnpm dev     # docs site plus package builds in watch mode
 ```
 
 ```bash
-pnpm test    # 55 tests across the component library
+pnpm test    # 57 tests across the component library
 ```
 
 ```bash

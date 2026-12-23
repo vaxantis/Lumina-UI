@@ -39,7 +39,7 @@
   transition: background-color var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
-.lumina-accordion__trigger:hover {
+.lumina-accordion__trigger:hover:not(:disabled) {
   background-color: var(--lumina-color-surface-sunken);
 }
 
@@ -71,7 +71,7 @@
   transition: transform var(--lumina-duration-slow) var(--lumina-easing-out);
 }
 
-.lumina-accordion__trigger:hover .lumina-accordion__icon,
+.lumina-accordion__trigger:hover:not(:disabled) .lumina-accordion__icon,
 .lumina-accordion__trigger[data-state="open"] .lumina-accordion__icon {
   color: var(--lumina-color-foreground);
 }

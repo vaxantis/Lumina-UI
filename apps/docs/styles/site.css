@@ -189,6 +189,18 @@ html .nx-border-primary-500 {
   box-shadow: var(--lumina-shadow-xs);
 }
 
+/* Blocks wider than the column get tabindex="0" in _app, so they can scroll from the keyboard */
+.nextra-code-block pre:focus-visible {
+  outline: 2px solid var(--lumina-color-ring);
+  outline-offset: 2px;
+}
+
+/* Shiki's comment grey is 2.3:1 on white (3.9:1 in dark); use the subtle text tone, 4.5:1 or more */
+:root,
+:root.dark {
+  --shiki-token-comment: var(--lumina-color-foreground-subtle);
+}
+
 /* Callouts */
 .nextra-callout {
   border-radius: var(--lumina-radius-xl) !important;
@@ -198,6 +210,13 @@ html .nx-border-primary-500 {
 }
 
 /* Table of contents */
+
+/* Nextra hides "Scroll to top" with aria-hidden and opacity but leaves it in the
+   tab order; visibility removes it until it actually appears. */
+.nextra-toc button[aria-hidden='true'] {
+  visibility: hidden;
+}
+
 .nextra-toc a {
   color: var(--lumina-color-foreground-muted);
 }
@@ -213,6 +232,12 @@ html .nx-border-primary-500 {
 }
 
 /* Search */
+.nextra-search kbd {
+  color: var(--lumina-color-foreground-muted) !important;
+  background-color: var(--lumina-color-surface) !important;
+  border-color: var(--lumina-color-border) !important;
+}
+
 .nextra-search input {
   background-color: var(--lumina-color-surface) !important;
   border: 1px solid var(--lumina-color-border);

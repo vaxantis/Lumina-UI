@@ -1,4 +1,4 @@
-/* Inverted: ink label on paper, paper label on carbon */
+/* Inverted: a dark label in light mode, a light label in dark mode */
 .lumina-tooltip {
   z-index: var(--lumina-z-tooltip);
   max-width: 18rem;

@@ -63,7 +63,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         className={classes}
-        disabled={disabled ?? loading}
+        // A loading button is always disabled, even if `disabled={false}` is passed
+        disabled={disabled || loading}
         data-loading={loading ? 'true' : undefined}
         aria-busy={loading || undefined}
         {...(shouldReduceMotion || variant === 'link' ? {} : { whileTap: { scale: 0.98, y: 0.5 } })}

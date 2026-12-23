@@ -13,9 +13,13 @@
   cursor: pointer;
 }
 
+/* Inside a <form>, Radix renders a hidden native input right after the
+   control, so the label can be one sibling further along. */
 .lumina-label[data-disabled],
 .lumina-checkbox:disabled + .lumina-label,
-.lumina-switch:disabled + .lumina-label {
+.lumina-checkbox:disabled + input[aria-hidden="true"] + .lumina-label,
+.lumina-switch:disabled + .lumina-label,
+.lumina-switch:disabled + input[aria-hidden="true"] + .lumina-label {
   cursor: not-allowed;
   opacity: 0.55;
 }

@@ -47,7 +47,7 @@ document.documentElement.dataset.theme = 'dark' // or 'light'
 /* Text */
 --lumina-color-foreground
 --lumina-color-foreground-muted  /* secondary text, 4.5:1 */
---lumina-color-foreground-subtle /* placeholders */
+--lumina-color-foreground-subtle /* placeholders, captions; 4.5:1 */
 
 /* Lines & rails */
 --lumina-color-border            /* decorative hairlines */
@@ -122,6 +122,23 @@ Import this file after `@lumina-ui/react/styles` (or after the tokens file when 
 ```ts
 import '@lumina-ui/react/styles'
 import './my-theme.css'
+```
+
+Overrides on `:root` apply in light, dark and automatic mode alike. To give dark mode its own
+values, repeat the tokens for the dark selectors:
+
+```css
+/* Forced dark, and automatic dark unless light is forced */
+[data-theme="dark"],
+.lumina-dark {
+  --lumina-color-primary: oklch(0.56 0.2 293); /* white text 5.1:1 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.lumina-light) {
+    --lumina-color-primary: oklch(0.56 0.2 293); /* white text 5.1:1 */
+  }
+}
 ```
 
 <Callout type="warning">

@@ -261,7 +261,7 @@ function SelectSpecimen() {
             <SelectGroup>
               <SelectLabel>React</SelectLabel>
               <SelectItem value="next">Next.js</SelectItem>
-              <SelectItem value="remix">React Router</SelectItem>
+              <SelectItem value="react-router">React Router</SelectItem>
               <SelectItem value="vite">Vite</SelectItem>
             </SelectGroup>
             <SelectSeparator />
@@ -310,6 +310,15 @@ function TabsSpecimen() {
               Year
             </TabsTrigger>
           </TabsList>
+          <TabsContent value="day">
+            <p className={s.hint}>4 sessions today, 38 minutes on average.</p>
+          </TabsContent>
+          <TabsContent value="week">
+            <p className={s.hint}>31 sessions this week, up 12% on last week.</p>
+          </TabsContent>
+          <TabsContent value="month">
+            <p className={s.hint}>118 sessions this month across 9 projects.</p>
+          </TabsContent>
         </Tabs>
       </div>
       <div>
@@ -400,9 +409,18 @@ function TooltipSpecimen() {
   const [copied, setCopied] = React.useState(false)
   return (
     <div className={s.row}>
-      <Tooltip>
+      {/* Radix closes a tooltip on click; hold it open while it confirms the copy */}
+      <Tooltip open={copied ? true : undefined}>
         <TooltipTrigger asChild>
-          <Button variant="outline" size="sm" aria-label="Copy link">
+          <Button
+            variant="outline"
+            size="sm"
+            aria-label="Copy link"
+            onClick={() => {
+              setCopied(true)
+              window.setTimeout(() => setCopied(false), 1400)
+            }}
+          >
             {copied ? <CheckIcon /> : <CopyIcon />}
           </Button>
         </TooltipTrigger>
@@ -410,14 +428,7 @@ function TooltipSpecimen() {
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setCopied(true)
-              window.setTimeout(() => setCopied(false), 1400)
-            }}
-          >
+          <Button variant="outline" size="sm">
             Share
           </Button>
         </TooltipTrigger>

@@ -23,7 +23,7 @@
   opacity: 1;
 }
 
-.lumina-input:hover:not(:focus):not(:disabled) {
+.lumina-input:hover:not(:focus):not(:disabled):not([aria-invalid="true"]) {
   border-color: var(--lumina-color-foreground-muted);
 }
 

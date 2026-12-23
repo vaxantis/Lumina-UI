@@ -11,19 +11,32 @@ export interface CheckboxProps
 export const Checkbox = React.forwardRef<
   React.ElementRef<typeof RadixCheckbox.Root>,
   CheckboxProps
->(({ className, ...props }, ref) => {
+>(({ className, checked, defaultChecked, onCheckedChange, ...props }, ref) => {
   const shouldReduceMotion = useReducedMotion()
+
+  // Track the state ourselves so the icon is right for uncontrolled use too,
+  // e.g. defaultChecked="indeterminate".
+  const [uncontrolledChecked, setUncontrolledChecked] = React.useState(defaultChecked ?? false)
+  const state = checked !== undefined ? checked : uncontrolledChecked
+
+  const handleCheckedChange = (value: RadixCheckbox.CheckedState) => {
+    if (checked === undefined) setUncontrolledChecked(value)
+    onCheckedChange?.(value)
+  }
 
   return (
     <RadixCheckbox.Root
       ref={ref}
       className={cn('lumina-checkbox', className)}
+      checked={checked}
+      defaultChecked={defaultChecked}
+      onCheckedChange={handleCheckedChange}
       {...props}
     >
       {/* Indicator is the Radix-managed element; AnimatePresence lives inside it */}
       <RadixCheckbox.Indicator className="lumina-checkbox__indicator">
         <AnimatePresence mode="wait">
-          {props.checked === 'indeterminate' ? (
+          {state === 'indeterminate' ? (
             <motion.svg
               key="indeterminate"
               xmlns="http://www.w3.org/2000/svg"

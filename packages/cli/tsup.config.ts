@@ -11,6 +11,6 @@ export default defineConfig({
     js: '#!/usr/bin/env node',
   },
   external: [],
-  // tokens.css from @lumina-ui/react is bundled as a string for `lumina-ui init`
+  // The stylesheets from @lumina-ui/react are bundled as strings for `lumina-ui init`
   loader: { '.css': 'text' },
 })

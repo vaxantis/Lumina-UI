@@ -51,7 +51,6 @@ const config: DocsThemeConfig = {
         name="description"
         content="Calm, accessible React components with soft surfaces and one clear accent."
       />
-      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     </>
   ),
 }

@@ -11,6 +11,9 @@
      .lumina-dark / [data-theme=dark]    force dark (any subtree)
      .lumina-light / [data-theme=light]  force light (any subtree)
      prefers-color-scheme: dark          applied to :root unless forced light
+
+   Every theme selector has the specificity of :root, so an app's own
+   :root { --lumina-… } overrides win in light, dark and automatic mode.
    ───────────────────────────────────────────────────────────── */
 
 /* ── Scale tokens (theme-independent) ─────────────────────────── */
@@ -104,7 +107,7 @@
   /* Text */
   --lumina-color-foreground:        oklch(0.205 0.008 265);
   --lumina-color-foreground-muted:  oklch(0.49 0.012 265);
-  --lumina-color-foreground-subtle: oklch(0.57 0.012 265);
+  --lumina-color-foreground-subtle: oklch(0.53 0.012 265);
   --lumina-color-muted-foreground:  oklch(0.49 0.012 265); /* alias of foreground-muted */
 
   /* Lines — border is decorative, border-strong meets 3:1 for control edges */
@@ -128,10 +131,14 @@
   --lumina-color-secondary-hover:      oklch(0.93 0.005 260);
   --lumina-color-secondary-foreground: oklch(0.205 0.008 265);
 
-  /* Legacy neutrals (kept for overrides written against 0.1) */
+  /* Legacy tokens, kept so overrides written against 0.1 keep working */
   --lumina-color-muted:             oklch(0.958 0.004 260);
   --lumina-color-accent:            oklch(0.948 0.005 260);
   --lumina-color-accent-foreground: oklch(0.205 0.008 265);
+  --lumina-color-primary-glow:      oklch(0.545 0.2 266 / 20%);
+  --lumina-color-destructive-glow:  oklch(0.555 0.2 27 / 20%);
+  --lumina-gradient-primary:        linear-gradient(var(--lumina-color-primary), var(--lumina-color-primary));
+  --lumina-gradient-destructive:    linear-gradient(var(--lumina-color-destructive), var(--lumina-color-destructive));
 
   /* Status */
   --lumina-color-destructive:            oklch(0.555 0.2 27);
@@ -175,7 +182,7 @@
 
   --lumina-color-foreground:        oklch(0.96 0.003 265);
   --lumina-color-foreground-muted:  oklch(0.72 0.012 265);
-  --lumina-color-foreground-subtle: oklch(0.62 0.012 265);
+  --lumina-color-foreground-subtle: oklch(0.64 0.012 265);
   --lumina-color-muted-foreground:  oklch(0.72 0.012 265);
 
   --lumina-color-border:        oklch(0.275 0.009 265);
@@ -198,6 +205,10 @@
   --lumina-color-muted:             oklch(0.13 0.005 265);
   --lumina-color-accent:            oklch(0.25 0.009 265);
   --lumina-color-accent-foreground: oklch(0.96 0.003 265);
+  --lumina-color-primary-glow:      oklch(0.68 0.16 266 / 32%);
+  --lumina-color-destructive-glow:  oklch(0.575 0.2 26 / 30%);
+  --lumina-gradient-primary:        linear-gradient(var(--lumina-color-primary), var(--lumina-color-primary));
+  --lumina-gradient-destructive:    linear-gradient(var(--lumina-color-destructive), var(--lumina-color-destructive));
 
   --lumina-color-destructive:            oklch(0.575 0.2 26);
   --lumina-color-destructive-hover:      oklch(0.53 0.19 26);
@@ -225,7 +236,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.lumina-light) {
+  :root:where(:not([data-theme="light"]):not(.lumina-light)) {
     color-scheme: dark;
 
     --lumina-color-background:      oklch(0.155 0.006 265);
@@ -236,7 +247,7 @@
 
     --lumina-color-foreground:        oklch(0.96 0.003 265);
     --lumina-color-foreground-muted:  oklch(0.72 0.012 265);
-    --lumina-color-foreground-subtle: oklch(0.62 0.012 265);
+    --lumina-color-foreground-subtle: oklch(0.64 0.012 265);
     --lumina-color-muted-foreground:  oklch(0.72 0.012 265);
 
     --lumina-color-border:        oklch(0.275 0.009 265);
@@ -259,6 +270,10 @@
     --lumina-color-muted:             oklch(0.13 0.005 265);
     --lumina-color-accent:            oklch(0.25 0.009 265);
     --lumina-color-accent-foreground: oklch(0.96 0.003 265);
+    --lumina-color-primary-glow:      oklch(0.68 0.16 266 / 32%);
+    --lumina-color-destructive-glow:  oklch(0.575 0.2 26 / 30%);
+    --lumina-gradient-primary:        linear-gradient(var(--lumina-color-primary), var(--lumina-color-primary));
+    --lumina-gradient-destructive:    linear-gradient(var(--lumina-color-destructive), var(--lumina-color-destructive));
 
     --lumina-color-destructive:            oklch(0.575 0.2 26);
     --lumina-color-destructive-hover:      oklch(0.53 0.19 26);

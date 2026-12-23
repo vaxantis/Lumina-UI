@@ -11,7 +11,7 @@ import { useSiteTheme } from '../lib/theme'
 import s from '../styles/landing.module.css'
 
 const REPO = 'https://github.com/vaxantis/Lumina-UI'
-const INSTALL = 'pnpm add @lumina-ui/react framer-motion'
+const INSTALL = 'pnpm add @lumina-ui/react'
 
 function CopyInstall() {
   const [copied, setCopied] = React.useState(false)
@@ -57,7 +57,6 @@ export default function Home() {
           content="An accessible React component library with soft surfaces and one clear accent. Radix primitives, Framer Motion, CSS tokens and a CLI."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </Head>
 
       <div className={s.page}>
@@ -248,6 +247,8 @@ export default function Home() {
                 <pre>
                   <span className={s.prompt}>$ </span>npx lumina-ui init{'\n'}
                   <span className={s.comment}>  ✓ Created styles/lumina-tokens.css</span>
+                  {'\n'}
+                  <span className={s.comment}>  ✓ Created styles/lumina-components.css</span>
                   {'\n'}
                   <span className={s.prompt}>$ </span>npx lumina-ui add button dialog switch{'\n'}
                   <span className={s.comment}>  ✓ components/ui/button.tsx</span>

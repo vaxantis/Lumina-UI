@@ -37,6 +37,15 @@ describe('Button', () => {
     expect(btn).toHaveAttribute('aria-busy')
   })
 
+  it('stays disabled while loading even when disabled={false} is passed', () => {
+    render(
+      <Button loading disabled={false}>
+        Saving
+      </Button>,
+    )
+    expect(screen.getByRole('button')).toBeDisabled()
+  })
+
   it('calls onClick handler', async () => {
     const handler = vi.fn()
     const user = userEvent.setup()

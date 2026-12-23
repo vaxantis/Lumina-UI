@@ -28,8 +28,10 @@ The look is calm on purpose, and colour is reserved for meaning.
 ### Option A — npm package
 
 ```bash
-npm install @lumina-ui/react framer-motion
+npm install @lumina-ui/react
 ```
+
+Framer Motion and the Radix primitives install with it. React 18 and React DOM are peer dependencies.
 
 Import the styles once in your app:
 
@@ -50,15 +52,15 @@ export default function Page() {
 ### Option B — CLI (copy-paste)
 
 ```bash
-npx lumina-ui init      # adds lumina-tokens.css to your project
+npx lumina-ui init      # adds lumina-tokens.css and lumina-components.css
 npx lumina-ui add button
 ```
 
 <Callout type="info">
   The CLI copies the component source into your project so you own and can edit it freely.
-  Install the listed peer dependencies after each `add`.
+  Install the dependencies it lists after each `add`.
 </Callout>
 
 ## Philosophy
 
-Lumina UI wraps Radix UI primitives — all accessibility behaviour (focus traps, keyboard navigation, ARIA attributes) comes from Radix for free. Framer Motion handles animations with a `useReducedMotion` gate on every component, so users who prefer reduced motion are always respected. The stylesheet is plain CSS on custom properties: no runtime, no build plugin, no specificity battles.
+Lumina UI wraps Radix UI primitives — all accessibility behaviour (focus traps, keyboard navigation, ARIA attributes) comes from Radix for free. Framer Motion handles the springs and enter/exit animations, gated by `useReducedMotion`; the CSS animations have matching `prefers-reduced-motion` rules, so users who prefer reduced motion are always respected. The stylesheet is plain CSS on custom properties: no runtime, no build plugin, no specificity battles.

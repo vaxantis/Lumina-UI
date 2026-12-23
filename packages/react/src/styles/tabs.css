@@ -19,6 +19,16 @@
   scrollbar-width: none;
 }
 
+.lumina-tabs__list[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: visible;
+}
+
+.lumina-tabs__list[data-orientation="vertical"] .lumina-tabs__trigger {
+  justify-content: flex-start;
+}
+
 .lumina-tabs__trigger {
   position: relative;
   display: inline-flex;
@@ -38,7 +48,7 @@
   transition: color var(--lumina-duration-fast) var(--lumina-easing-default);
 }
 
-.lumina-tabs__trigger:hover {
+.lumina-tabs__trigger:hover:not(:disabled) {
   color: var(--lumina-color-foreground);
 }
 

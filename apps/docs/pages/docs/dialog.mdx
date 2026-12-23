@@ -29,8 +29,8 @@ import {
   DialogDescription,
   DialogClose,
   DialogFooter,
+  Button,
 } from '@lumina-ui/react'
-import { Button } from '@lumina-ui/react'
 
 export default function Example() {
   return (
@@ -61,16 +61,20 @@ export default function Example() {
 
 ```tsx
 import { useState } from 'react'
+import {
+  Button, Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription,
+} from '@lumina-ui/react'
 
 export default function Controlled() {
   const [open, setOpen] = useState(false)
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button onClick={() => setOpen(true)}>Open</Button>
+        <Button>Open</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogTitle>Controlled dialog</DialogTitle>
+        <DialogDescription>Your state decides when this closes.</DialogDescription>
         <Button onClick={() => setOpen(false)}>Close</Button>
       </DialogContent>
     </Dialog>

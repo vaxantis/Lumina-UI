@@ -8,13 +8,21 @@ import { clsx } from 'clsx'
 export interface CheckboxProps extends React.ComponentPropsWithoutRef<typeof RadixCheckbox.Root> {}
 
 export const Checkbox = React.forwardRef<React.ElementRef<typeof RadixCheckbox.Root>, CheckboxProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, checked, defaultChecked, onCheckedChange, ...props }, ref) => {
     const shouldReduceMotion = useReducedMotion()
+    // Track the state so the icon is right when uncontrolled, e.g. defaultChecked="indeterminate"
+    const [uncontrolled, setUncontrolled] = React.useState(defaultChecked ?? false)
+    const state = checked !== undefined ? checked : uncontrolled
+    const handleCheckedChange = (value: RadixCheckbox.CheckedState) => {
+      if (checked === undefined) setUncontrolled(value)
+      onCheckedChange?.(value)
+    }
     return (
-      <RadixCheckbox.Root ref={ref} className={clsx('lumina-checkbox', className)} {...props}>
+      <RadixCheckbox.Root ref={ref} className={clsx('lumina-checkbox', className)}
+        checked={checked} defaultChecked={defaultChecked} onCheckedChange={handleCheckedChange} {...props}>
         <RadixCheckbox.Indicator className="lumina-checkbox__indicator" asChild>
           <AnimatePresence mode="wait">
-            {props.checked === 'indeterminate' ? (
+            {state === 'indeterminate' ? (
               <motion.svg key="indeterminate" xmlns="http://www.w3.org/2000/svg" width="10" height="10"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"
                 aria-hidden="true"

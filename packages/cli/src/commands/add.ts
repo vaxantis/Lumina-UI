@@ -3,8 +3,10 @@ import { existsSync } from 'node:fs'
 import * as clack from '@clack/prompts'
 import pc from 'picocolors'
 import { registry, allComponents } from '../registry/components.js'
+import { COMPONENTS_FILE } from './init.js'
 import {
   resolveProjectRoot,
+  resolveStylesDir,
   resolveComponentsDir,
   getTemplatesDir,
   copyTemplate,
@@ -60,6 +62,12 @@ export async function addCommand(names: string[]): Promise<void> {
     clack.note(
       `Install required dependencies:\n\n  ${pc.cyan(installCommand(pm, [...allDeps]))}`,
       'Dependencies',
+    )
+  }
+
+  if (!existsSync(path.join(resolveStylesDir(root), COMPONENTS_FILE))) {
+    clack.log.info(
+      `These components use the Lumina stylesheets. Run ${pc.cyan('lumina-ui init')} to add them.`,
     )
   }
 

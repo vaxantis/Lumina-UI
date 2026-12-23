@@ -59,7 +59,7 @@ and `ghost` suits low-stakes actions like Cancel.
 <Button loading>Saving…</Button>
 ```
 
-Shows a spinner, disables the button, and sets `aria-busy`.
+Shows a spinner, disables the button (even if `disabled={false}` is passed), and sets `aria-busy`.
 
 ## Polymorphic with `asChild`
 
@@ -75,9 +75,9 @@ import { Button } from '@lumina-ui/react'
 The button styling is applied to `<Link>` with no extra DOM wrapper.
 
 <Callout>
-  When `asChild` is `true`, Framer Motion press animations are not applied (the child
-  element type is unknown). For link buttons where animation matters, wrap the link
-  in a regular `<Button>` and handle navigation separately.
+  When `asChild` is `true`, the Framer Motion press animation is skipped because the child
+  element type is unknown. Hover and focus styles still apply. Don't nest a link inside a
+  `<Button>` to get the animation back: interactive elements can't contain each other.
 </Callout>
 
 ## Props

@@ -36,7 +36,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         className={classes}
-        disabled={disabled ?? loading}
+        disabled={disabled || loading}
         data-loading={loading ? 'true' : undefined}
         aria-busy={loading || undefined}
         whileTap={shouldReduceMotion || variant === 'link' ? undefined : { scale: 0.98, y: 0.5 }}

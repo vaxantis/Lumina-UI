@@ -1,5 +1,6 @@
 import * as React from 'react'
 import type { AppProps } from 'next/app'
+import { useRouter } from 'next/router'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 // Order matters: Nextra's theme first, so the site overrides in site.css win
 // in production builds too (dev and prod otherwise order these differently).
@@ -31,8 +32,37 @@ function useNextraThemeBridge() {
   }, [])
 }
 
+/**
+ * A code block wider than the column scrolls sideways. Make those focusable so
+ * keyboard users can scroll them too (WCAG 2.1.1).
+ */
+function useScrollableCodeBlocks() {
+  const router = useRouter()
+  React.useEffect(() => {
+    let frame = 0
+    const mark = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        document.querySelectorAll<HTMLElement>('.nextra-code-block pre').forEach(pre => {
+          if (pre.scrollWidth > pre.clientWidth + 1) pre.tabIndex = 0
+          else pre.removeAttribute('tabindex')
+        })
+      })
+    }
+    mark()
+    router.events.on('routeChangeComplete', mark)
+    window.addEventListener('resize', mark)
+    return () => {
+      cancelAnimationFrame(frame)
+      router.events.off('routeChangeComplete', mark)
+      window.removeEventListener('resize', mark)
+    }
+  }, [router.events])
+}
+
 export default function App({ Component, pageProps }: AppProps) {
   useNextraThemeBridge()
+  useScrollableCodeBlocks()
 
   return (
     <>

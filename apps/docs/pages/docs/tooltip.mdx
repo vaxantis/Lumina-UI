@@ -9,7 +9,8 @@ import { Callout } from 'nextra/components'
 A floating tooltip built on `@radix-ui/react-tooltip` with a scale fade animation.
 
 <Callout>
-  Wrap your app root with `TooltipProvider` once to configure shared settings like `delayDuration`.
+  `Tooltip` must be rendered inside a `TooltipProvider`. Wrap your app root once; the provider also
+  sets shared options such as `delayDuration`.
 </Callout>
 
 ## Installation

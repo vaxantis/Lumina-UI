@@ -6,15 +6,19 @@ import { Steps, Callout } from 'nextra/components'
 
 # Getting Started
 
+## Using the package
+
 <Steps>
 
 ### Install the package
 
 ```bash
-npm install @lumina-ui/react framer-motion
+npm install @lumina-ui/react
 # or
-pnpm add @lumina-ui/react framer-motion
+pnpm add @lumina-ui/react
 ```
+
+Framer Motion and the Radix primitives install with it. React 18 and React DOM are peer dependencies.
 
 ### Import the stylesheet
 
@@ -29,7 +33,9 @@ This loads the design tokens CSS and all component base styles.
 ### Use a component
 
 ```tsx
-import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle } from '@lumina-ui/react'
+import {
+  Button, Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription,
+} from '@lumina-ui/react'
 
 export default function Demo() {
   return (
@@ -39,15 +45,16 @@ export default function Demo() {
       </DialogTrigger>
       <DialogContent>
         <DialogTitle>Hello from Lumina UI</DialogTitle>
+        <DialogDescription>Dialogs trap focus and close on Esc.</DialogDescription>
       </DialogContent>
     </Dialog>
   )
 }
 ```
 
-### (Optional) Wrap with TooltipProvider
+### Wrap with TooltipProvider (if you use Tooltip)
 
-If you're using `Tooltip`, wrap your app root:
+`Tooltip` must sit inside a `TooltipProvider`, so wrap your app root once:
 
 ```tsx
 import { TooltipProvider } from '@lumina-ui/react'
@@ -66,7 +73,7 @@ export default function Layout({ children }) {
 </Callout>
 
 ```bash
-# 1. Add design tokens
+# 1. Add the design tokens and component styles
 npx lumina-ui init
 
 # 2. Add components one by one
@@ -78,7 +85,7 @@ npx lumina-ui add tooltip
 npx lumina-ui list
 ```
 
-After adding a component the CLI tells you which peer dependencies to install.
+Import the two stylesheets `init` writes, `lumina-tokens.css` then `lumina-components.css`, once in your global CSS. After adding a component the CLI tells you which dependencies to install.
 
 ## TypeScript
 

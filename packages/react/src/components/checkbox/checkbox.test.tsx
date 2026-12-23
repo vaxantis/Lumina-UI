@@ -24,6 +24,18 @@ describe('Checkbox', () => {
     expect(screen.getByRole('checkbox')).toBeChecked()
   })
 
+  it('shows the dash for an uncontrolled indeterminate checkbox', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Checkbox aria-label="Select all" defaultChecked="indeterminate" />)
+    const cb = screen.getByRole('checkbox')
+    expect(cb).toHaveAttribute('aria-checked', 'mixed')
+    expect(container.querySelector('line')).toBeInTheDocument()
+    expect(container.querySelector('polyline')).not.toBeInTheDocument()
+
+    await user.click(cb)
+    expect(cb).toHaveAttribute('aria-checked', 'true')
+  })
+
   it('is disabled when disabled prop is set', () => {
     render(<Checkbox aria-label="Disabled" disabled />)
     expect(screen.getByRole('checkbox')).toBeDisabled()

@@ -29,7 +29,7 @@
   white-space: nowrap;
 }
 
-.lumina-select__trigger:hover:not(:disabled) {
+.lumina-select__trigger:hover:not(:disabled):not(:focus-visible):not([data-state="open"]) {
   border-color: var(--lumina-color-foreground-muted);
 }
 
